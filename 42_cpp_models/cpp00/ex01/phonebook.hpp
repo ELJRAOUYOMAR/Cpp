@@ -5,13 +5,12 @@
 
 class PhoneBook {
     private:
-        Contact contact[8];
+        // Contact contact[8];
+        // int contactCount;
 
     public:
         PhoneBook();
-        ~PhoneBook();
-
-        
+        // ~PhoneBook();
 };
 
 #endif
