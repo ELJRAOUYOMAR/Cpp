@@ -13,7 +13,7 @@ class Contact {
     
     public:
         Contact();
-        // ~Contact();
+        ~Contact();
 
         // getters
         string  get_firstname;

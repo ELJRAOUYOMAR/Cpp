@@ -8,6 +8,10 @@ class PhoneBook {
         Contact contact[8];
 
     public:
+        PhoneBook();
+        ~PhoneBook();
+
+        
 };
 
 #endif
