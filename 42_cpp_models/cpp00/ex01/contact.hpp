@@ -16,18 +16,18 @@ class Contact {
         ~Contact();
 
         // getters
-        string  get_firstname();
-        string  get_lastname();
-        string  get_nickname();
-        string  get_phonenumber();
-        string  get_darkestsecret();
+        string  getFirstName() const;
+        string  getLastName() const;
+        string  getNickName() const;
+        string  getPhoneNumber() const;
+        string  getDarkestSecret() const;
 
         // setters
-        string  set_firstname(string first_name);
-        string  set_lastname(string last_name);
-        string  set_nickname(string nick_name);
-        string  set_phonenumber(string phone_number);
-        string  set_darkestsecret(string darkest_secret);
+        void  setFirstName(const string& first_name);
+        void  setLastName(const string& last_name);
+        void  setNickName(const string& nick_name);
+        void  setPhoneNumber(const string& phone_number);
+        void  setDarkestSecret(const string& darkest_secret);
 };
 
 #endif

@@ -1,54 +1,66 @@
 # include "contact.hpp"
 
+// Constructor
+Contact:: Contact()
+{
+    firstName = "";
+    lastName = "";
+    nickName = "";
+    phoneNumber = "";
+    darkestSecret = "";
+}
+
+Contact:: ~Contact() {}
+
 // gettters
-string Contact:: get_firstname()
+string Contact:: getFirstName() const
 {
     return firstName;
 }
 
-string Contact:: get_lastname()
+string Contact:: getLastName() const
 {
     return lastName;
 }
 
-string Contact:: get_nickname()
+string Contact:: getNickName() const
 {
     return nickName;
 }    
 
-string Contact:: get_phonenumber()
+string Contact:: getPhoneNumber() const
 {
     return phoneNumber;
 }
 
-string Contact:: get_darkestsecret()
+string Contact:: getDarkestSecret() const
 {
     return darkestSecret;
 }
 
 // setters 
-string Contact:: set_firstname(string first_name)
+void Contact:: setFirstName(const string& firstName)
 {
-    firstName = first_name;
+    this->firstName = firstName;
 }
 
-string Contact:: set_lastname(string last_name)
+void Contact:: setLastName(const string& lastName)
 {
-    lastName = last_name;
+    this->lastName = lastName;
 }
 
-string Contact:: set_nickname(string nick_name)
+void Contact:: setNickName(const string& nickName)
 {
-    nickName = nick_name;
+    this->nickName = nickName;
 }
 
-string Contact:: set_phonenumber(string phoneNumber)
+void Contact:: setPhoneNumber(const string& phoneNumber)
 {
-    phoneNumber = phoneNumber;
+    this->phoneNumber = phoneNumber;
 }
 
-string Contact:: set_darkestsecret(string darkestSecret)
+void Contact:: setDarkestSecret(const string& darkestSecret)
 {
-    darkestSecret = darkestSecret;
+    this->darkestSecret = darkestSecret;
 }
 

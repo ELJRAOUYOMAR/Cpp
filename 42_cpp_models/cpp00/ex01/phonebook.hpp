@@ -2,15 +2,20 @@
 # define PHONEBOOK_H
 
 # include "header.hpp"
+# include "contact.hpp"
+# include "phonebook.hpp"
 
 class PhoneBook {
     private:
-        // Contact contact[8];
-        // int contactCount;
+        Contact contacts[8];
+        int contactCount;
+        int oldestContactIndex;
 
     public:
         PhoneBook();
-        // ~PhoneBook();
+        ~PhoneBook();
+
+        void addContact(const Contact& contact);
 };
 
 #endif
