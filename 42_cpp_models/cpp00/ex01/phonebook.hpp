@@ -1,9 +1,14 @@
 #ifndef PHONEBOOK_H
 # define PHONEBOOK_H
 
-# include "header.hpp"
+
+# include <iostream>
+# include <iomanip>
+# include <string>
+# include <unistd.h>
 # include "contact.hpp"
-# include "phonebook.hpp"
+
+using namespace std;
 
 class PhoneBook {
     private:
@@ -16,6 +21,8 @@ class PhoneBook {
         ~PhoneBook();
 
         void addContact(const Contact& contact);
+        void displayContacts();
+        void displayContactInfo(int index) const;
+        int getContactCount() const;
 };
-
 #endif

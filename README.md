@@ -131,6 +131,22 @@ void demonstratePointerAndReference() {
 
 C++ keeps everything from C (* and &) but adds references (&) as a cleaner, safer alternative to pointers in many situations. You'll still use pointers, but references often make code cleaner and less error-prone.
 
+## Some Usable functions
 
+```Cpp
+#include <iostream>
+#include <iomanip>
+using namespace std;
 
+cout << setw(width) << value;
+```
+- `width` -> the minimum number of characteres to print.
+- if th content is shorter than `width`, it will be padded(by default with spaces).
+- if the content is longer, it won't be truncated.
 
+** With `setfill` **
+you can change the padding character with With `setfill`
+
+```Cpp
+    cout << setfill('-') << setw(10) << 42 << endl; 
+```

@@ -1,7 +1,12 @@
 #ifndef CONTACT_H
 # define CONTACT_H
 
-# include "header.hpp"
+# include <iostream>
+# include <iomanip>
+# include <string>
+# include <unistd.h>
+
+using namespace std;
 
 class Contact {
     private:
@@ -10,6 +15,7 @@ class Contact {
         string  nickName;
         string  phoneNumber;
         string  darkestSecret;
+        int index;
     
     public:
         Contact();

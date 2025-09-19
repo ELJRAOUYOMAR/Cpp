@@ -9,20 +9,16 @@ void    searchContact(PhoneBook& phonebook);
 
 int main()
 {
-    /* varibale declaration */
     PhoneBook phonebook;
     string  command;
 
-    /* entry */
     sleep(1);   // will be deleted
     system("clear");
     sleep(1);
     cout << "welome to 80s, PhoneBook app!!!" << endl << endl;
     sleep(2);
     cout << "You can Tap one of these commands:\n-ADD\n-SEARCH\n-EXIT" << endl;
-
     
-    /* user prompt */
     while (true)
     {
         cout << "Enter a command\n";
@@ -57,7 +53,6 @@ void    addContact(PhoneBook &phonebook)
     Contact contact;
     string input;
 
-    // first name
     do
     {
         input = getInput("Pls, your first name:\n");
@@ -65,8 +60,7 @@ void    addContact(PhoneBook &phonebook)
             empty_msg();        
     }   while (!isValidInput(input));
     contact.setFirstName(input);
-    
-    // last name
+
     do {
         input = getInput("Pls, Your last name:\n");
         if (!isValidInput(input))
@@ -74,7 +68,6 @@ void    addContact(PhoneBook &phonebook)
     }   while (!isValidInput(input));
     contact.setLastName(input);
 
-    // nick name
     do {
         input = getInput("Pls, Your nick name:\n");
         if (!isValidInput(input))
@@ -82,15 +75,13 @@ void    addContact(PhoneBook &phonebook)
     }   while (!isValidInput(input));
     contact.setNickName(input);
 
-    // phone number
     do {
         input = getInput("Pls, Your phone number:\n");
         if (!isValidInput(input))
             empty_msg();
     }   while (!isValidInput(input));
     contact.setPhoneNumber(input);
-
-    // darkest secret
+    
     do {
         input = getInput("Pls, Enter the darkset secret:\n");
         if (!isValidInput(input))
@@ -103,7 +94,26 @@ void    addContact(PhoneBook &phonebook)
 
 void    searchContact(PhoneBook& phonebook)
 {
-    cout << "searching";
+    string input;
+    int index;
+
+    if (phonebook.getContactCount() == 0)
+    {
+        cout << "no contact available!!!" << endl;
+        return ;
+    }
+    phonebook.displayContacts();
+    cout << "Enter an index of a specific contact" << endl;
+    getline(cin, input);
+    try {
+        index = stoi(input);
+    }
+    catch (exception& e) {
+        cout << "The Index should be number!!!\n, try to enter a valid number" << endl;
+        return ;
+    }
+    phonebook.displayContactInfo(index);
+
 }
 
 string  getInput(const string &prompt)
