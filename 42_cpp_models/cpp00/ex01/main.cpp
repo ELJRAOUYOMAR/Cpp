@@ -42,8 +42,8 @@ int main()
         }
         else
         {
+            system("clear");
             cout << "for now, we have just three commands\n-ADD-SEARCH-EXIT\n";
-            break; 
         }
     }
     return (0);
