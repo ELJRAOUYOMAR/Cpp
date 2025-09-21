@@ -1,6 +1,7 @@
 # include "Account.hpp"
 # include <iostream>
 # include <ctime>
+# include <iomanip>
 
 using namespace std;
 
@@ -17,8 +18,22 @@ Account::Account( int initial_deposit )
     this->_nbWithdrawals = 0;
     Account::_totalAmount += this->_amount;
     Account::_nbAccounts += 1;
+
+    _displayTimestamp();
+    cout << "Index:" << this->_accountIndex
+         << "amount:" << this->_amount
+         << ";created" << endl; 
 }
 
+Account::~Account(void)
+{
+	_displayTimestamp();
+	std::cout <<
+	"index:" << this->_accountIndex << ";" <<
+	"amount:" << this->checkAmount() << ";" <<
+	"closed" <<
+	std::endl;
+}
 
 int Account::getNbAccounts( void ) {
     return (Account::_nbAccounts);
@@ -38,10 +53,10 @@ int	Account::getNbWithdrawals( void ) {
 
 void	Account::displayAccountsInfos( void ) {
     Account::_displayTimestamp();
-    cout << "- Number of Accounts: " << getNbAccounts() << endl;
-    cout << "- Total of amount: " << getTotalAmount() << endl;
-    cout << "- Number of Deposits: " << getNbDeposits() << endl;
-    cout << "- Number of Withdrawals: " << getNbWithdrawals() << endl;
+    cout << "accounts:" << getNbAccounts() << ";";
+    cout << "amounts:" << getTotalAmount() << ";";
+    cout << "deposits:" << getNbDeposits() << ";";
+    cout << "withdrawals:" << getNbWithdrawals() << endl;
 }
 
 void	Account::_displayTimestamp( void ) {
@@ -60,8 +75,62 @@ void	Account::_displayTimestamp( void ) {
     int minute = timeinfo->tm_min;
     int second = timeinfo->tm_sec;
 
-    cout << "[" << year << month << day
-         << "_" << hour << minute << second
-         << "]";
+    cout << "[" 
+        << setfill('0')
+        << setw(4) << year 
+        << setw(2) << month 
+        << setw(2) << day
+        << "_" 
+        << setw(2) << hour 
+        << setw(2) << minute 
+        << setw(2) << second
+        << "]";
+}
 
+void	Account::makeDeposit( int deposit ) {
+    _displayTimestamp();
+    cout << "index:" << this->_accountIndex << ";"
+         << "p_amount" << this->checkAmount() << ";"
+         << "deposit" << deposit << ";"
+         << "amount" << this->checkAmount() << ";"
+         << "nb_deposits" << this->_nbDeposits
+         << endl;
+}
+
+bool	Account::makeWithdrawal( int withdrawal )
+{
+    Account::_displayTimestamp();
+
+    cout << "index:" << this->_accountIndex << ";"
+         << "p_amount" << this->checkAmount() << ";";
+
+    if (this->checkAmount() >= withdrawal)
+    {
+        this->_amount -= withdrawal;
+        this->_nbWithdrawals++;
+        this->_totalAmount -= withdrawal;
+        this->_totalNbWithdrawals++;
+        cout << "withdrawal:" << withdrawal << ";"
+             << "amount:" <<  this->checkAmount() << ";"
+             << "nb_withdrawals:" << this->_nbWithdrawals
+             << endl;
+        return true;
+    }
+    cout << "withdrawals:refused" << endl;
+    return false;
+    
+}
+
+int		Account::checkAmount( void ) const
+{
+    return this->_amount;
+}
+
+void	Account::displayStatus( void ) const
+{
+    Account::_displayTimestamp();
+    cout << "accounts:" << this->_accountIndex << ";";
+    cout << "amounts:" << this->checkAmount() << ";";
+    cout << "deposits:" << this->_nbDeposits << ";";
+    cout << "withdrawals:" << this->_nbWithdrawals << endl;
 }
