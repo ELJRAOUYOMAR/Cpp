@@ -24,11 +24,11 @@ int main()
     {
         cout << "Enter a command\n";
         getline(cin, command);
-        // if (cin.eof())
-        // {
-        //     cout << "Exiting..." << endl;
-        //     break;
-        // }
+        if (cin.eof())
+        {
+            cout << "Exiting..." << endl;
+            break;
+        }
 
         /* commands */
         if (command == "ADD")

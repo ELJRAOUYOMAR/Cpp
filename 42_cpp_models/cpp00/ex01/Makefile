@@ -20,4 +20,6 @@ clean:
 fclean: clean
 	rm -rf $(NAME)
 
-.PHONY: clean all fclean
+re: clean all
+
+.PHONY: clean all fclean re
