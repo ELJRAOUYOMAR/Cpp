@@ -68,7 +68,7 @@ void	Account::_displayTimestamp( void ) {
     tm *timeinfo = localtime(&now);
 
     // year is years since 1990, month is 0-11
-    int year = timeinfo->tm_year + 1990;
+    int year = timeinfo->tm_year + 1900;
     int month = timeinfo->tm_mon + 1;
     int day = timeinfo->tm_mday;
     int hour = timeinfo->tm_hour;
@@ -91,8 +91,13 @@ void	Account::makeDeposit( int deposit ) {
     _displayTimestamp();
     cout << "index:" << this->_accountIndex << ";"
          << "p_amount" << this->checkAmount() << ";"
-         << "deposit" << deposit << ";"
-         << "amount" << this->checkAmount() << ";"
+         << "deposit" << deposit << ";";
+    this->_amount += deposit;               // add to acocunt balance
+    this->_nbDeposits++;                    // increment account deposit counter
+    Account::_totalAmount += deposit;        // add total amount
+    Account::_totalNbDeposits++;            // increment total deposit counter
+    
+    cout << "amount" << this->checkAmount() << ";"
          << "nb_deposits" << this->_nbDeposits
          << endl;
 }
