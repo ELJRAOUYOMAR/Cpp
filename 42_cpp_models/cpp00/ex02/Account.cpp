@@ -67,7 +67,7 @@ void	Account::_displayTimestamp( void ) {
     // localtime() converts to local timezone, gmtime() converts to UTC
     tm *timeinfo = localtime(&now);
 
-    // year is years since 1990, month is 0-11
+    // year is years since 1900, month is 0-11
     int year = timeinfo->tm_year + 1900;
     int month = timeinfo->tm_mon + 1;
     int day = timeinfo->tm_mday;

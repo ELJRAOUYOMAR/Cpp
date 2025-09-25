@@ -6,8 +6,6 @@ using namespace std;
 
 int main(int ac, char **av)
 {
-    int i = 0;
-    int j;
     if (ac == 1)
     {
         cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *\n";
