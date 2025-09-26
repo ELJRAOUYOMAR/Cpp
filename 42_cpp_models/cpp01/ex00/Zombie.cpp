@@ -1,4 +1,4 @@
-# include " Zombie.hpp"
+# include "Zombie.hpp"
 
 Zombie::Zombie( string name)
 {
@@ -10,10 +10,10 @@ Zombie::Zombie() {
 }
 
 Zombie::~Zombie() {
-    cout << this->name << "is destroyed." << endl;
+    cout << this->name << " is not a zombie now!!!" << endl;
 }
 
 void Zombie::announce( void )
 {
-    cout << this->name <<  "BraiiiiiiinnnzzzZ..." << endl;
+    cout << this->name <<  ": BraiiiiiiinnnzzzZ..." << endl;
 }

@@ -22,7 +22,7 @@ class Contact {
         ~Contact();
 
         // getters
-        string  getFirstName() const;
+        string  getFirstNamme() const;
         string  getLastName() const;
         string  getNickName() const;
         string  getPhoneNumber() const;

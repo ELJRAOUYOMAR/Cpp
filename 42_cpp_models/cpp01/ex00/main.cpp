@@ -1,4 +1,4 @@
-# include " Zombie.hpp"
+# include "Zombie.hpp"
 
 
 int main()
@@ -10,5 +10,5 @@ int main()
 
     // stack allocation
     randomChump("stack zombie");
-    cout << "random chump ended";
+    cout << "random chump ended" << endl;
 }
