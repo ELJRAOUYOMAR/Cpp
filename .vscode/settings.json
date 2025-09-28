@@ -16,5 +16,6 @@
         "initializer_list": "cpp",
         "span": "cpp",
         "t": "cpp"
-    }
+    },
+    "C_Cpp.errorSquiggles": "disabled"
 }
