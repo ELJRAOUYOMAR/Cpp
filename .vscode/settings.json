@@ -15,7 +15,8 @@
         "string_view": "cpp",
         "initializer_list": "cpp",
         "span": "cpp",
-        "t": "cpp"
+        "t": "cpp",
+        "replace.hpp": "c"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }
