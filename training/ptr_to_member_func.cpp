@@ -41,5 +41,5 @@ int main()
     // using simple pointer to function
     int(*func_operation)(int, int);
     func_operation = division; // or &division
-    cout << "division: " << func_operation(5, 3) << endl; // 2
+    cout << "division: " << func_operation(9, 3) << endl; // 3
 }
