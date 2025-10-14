@@ -6,7 +6,6 @@ Fixed::Fixed() {
 }
 
 Fixed::Fixed(const Fixed& other) {
-    (void)other;
     std::cout << "Copy constructor called" << std::endl;
     *this = other; // safe, calls operator=
 }
@@ -15,7 +14,7 @@ Fixed& Fixed::operator=(const Fixed& other) {
     // (void)other;
     std::cout << "Copy assignment operator called" << std::endl;
     if (this != &other) // ensures we don’t copy into ourselves.
-        _value = other.getRawBits();ls
+        _value = other.getRawBits();
         
     return *this;
 }

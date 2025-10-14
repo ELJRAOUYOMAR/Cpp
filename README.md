@@ -144,9 +144,48 @@ cout << setw(width) << value;
 - if th content is shorter than `width`, it will be padded(by default with spaces).
 - if the content is longer, it won't be truncated.
 
-** With `setfill` **
+**With `setfill`**
 you can change the padding character with With `setfill`
 
 ```Cpp
     cout << setfill('-') << setw(10) << 42 << endl; 
 ```
+
+
+## Object Oriented Programming(OOP)
+There are many resources that cover the main concepts of OOP, such as inheritance and abstraction. Here, we'll focus specifically on some of the lesser-known or more subtle aspects of object-oriented programming.
+### `this` pointer
+[geeksforgeeks]("https://www.geeksforgeeks.org/cpp/this-pointer-in-c/")
+### Default Copy Constructor 
+There are four types of constructors in C++: default, parameterized, copy, and move (introduced in C++11). In this section, we will focus on the copy constructor.
+
+A copy constructor in C++ is a special constructor used to create a new object as a copy of an existing object. It takes a reference to an object of the same class as a parameter.
+**syntax**
+```cpp
+ClassName(const ClassName &obj);
+```
+Example
+```cpp
+class Point {
+public:
+    int x, y;
+    // Copy constructor
+    Point(const Point &p) {
+        x = p.x;
+        y = p.y;
+    }
+};
+
+Point p1;
+p1.x = 10;
+p1.y = 20;
+Point p2 = p1; // Calls copy constructor
+```
+Here, p2 is created as a copy of p1 using the copy constructor. This is useful when you want to duplicate objects with the same state.
+
+**Note**
+- If no copy constructor is defined, the compiler provides a default one that performs a shallow copy—fine for basic types but unsuitable for dynamically allocated memory.
+- If a class manages pointers or runtime resources, it needs a custom copy constructor; otherwise, deleting one object could accidentally free another’s resources.
+
+you can see this link 
+[copy constructor by geeksforgeeks]("https://www.geeksforgeeks.org/cpp/copy-constructor-in-cpp/")
