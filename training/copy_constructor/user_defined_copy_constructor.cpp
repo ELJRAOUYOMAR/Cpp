@@ -11,6 +11,16 @@ using namespace std;
 class MyClass {
 public:
     int nbre;
+    MyClass(){}
+    //  this is useless here, because the default copy constrictor can does this, but just to know how it works
+    MyClass(const MyClass& other) {
+      cout << "copy constructor has ben called" << endl;
+      // this->nbre = other.nbre;
+    }
+    // other method 
+    // MyClass(const MyClass& other) : nbre(other.nbre) {
+    //   cout << "copy constructor has ben called" << endl;
+    // }
 };
 
 int main()
