@@ -15,18 +15,18 @@ void PhoneBook::addContact(const Contact& contact)
         contactCount++;
     }
     else {
-        contacts[oldestContactIndex] = contact;
-        oldestContactIndex = (oldestContactIndex + 1) % 8;
+        for (int i = 0; i < 7; i++) {
+            contacts[i] = contacts[i + 1];
+        }
+        contacts[7] = contact; // Add new contact at the end
+    }
     }
     // else {
-    //     for (int i = 0; i < 7; i++) {
-    //         contacts[i] = contacts[i + 1];
-    //     }
-    //     contacts[7] = contact; // Add new contact at the end
+    //     contacts[oldestContactIndex] = contact;
+    //     oldestContactIndex = (oldestContactIndex + 1) % 8;
     // }
-}
 
-string trancString(const string& str)
+std::string trancString(const std::string& str)
 {
     if (str.length() > 10)
         return str.substr(0, 9) + ".";
@@ -35,29 +35,29 @@ string trancString(const string& str)
 
 void PhoneBook::displayContacts()
 {
-    cout << setw(10) << "Index" << "|"
-         << setw(10) << "First Name" << "|"
-         << setw(10) << "Last Name" << "|"
-         << setw(10) << "Nickname" << "|" << endl;
+    std::cout << std::setw(10) << "Index" << "|"
+         << std::setw(10) << "First Name" << "|"
+         << std::setw(10) << "Last Name" << "|"
+         << std::setw(10) << "Nickname" << "|" << std::endl;
     for (int i = 0; i < contactCount; i++)
     {
-        cout << setw(10) << i << "|"
-             << setw(10) << trancString(contacts[i].getFirstName()) << "|"
-             << setw(10) << trancString(contacts[i].getLastName())  << "|"
-             << setw(10) << trancString(contacts[i].getNickName())  << endl;
+        std::cout << std::setw(10) << i << "|"
+             << std::setw(10) << trancString(contacts[i].getFirstName()) << "|"
+             << std::setw(10) << trancString(contacts[i].getLastName())  << "|"
+             << std::setw(10) << trancString(contacts[i].getNickName())  << std::endl;
     }
 }
 
 void PhoneBook:: displayContactInfo(int idx) const{
     if (idx < 0 || idx >= contactCount){
-        cout << "Invalid idx" << endl;
+        std::cout << "Invalid idx" << std::endl;
         return ;
     }
-    cout << "First Name: " << contacts[idx].getFirstName() << endl;
-    cout << "Last Name: " << contacts[idx].getLastName() << endl;
-    cout << "Nickname: " << contacts[idx].getNickName() << endl;
-    cout << "Phone Number: " << contacts[idx].getPhoneNumber() << endl;
-    cout << "Darkest Secret: " << contacts[idx].getDarkestSecret() << endl;
+    std::cout << "First Name: " << contacts[idx].getFirstName() << std::endl;
+    std::cout << "Last Name: " << contacts[idx].getLastName() << std::endl;
+    std::cout << "Nickname: " << contacts[idx].getNickName() << std::endl;
+    std::cout << "Phone Number: " << contacts[idx].getPhoneNumber() << std::endl;
+    std::cout << "Darkest Secret: " << contacts[idx].getDarkestSecret() << std::endl;
 }
 
 int PhoneBook::getContactCount() const {

@@ -5,10 +5,7 @@
 # include <iostream>
 # include <iomanip>
 # include <string>
-# include <unistd.h>
 # include "contact.hpp"
-
-using namespace std;
 
 class PhoneBook {
     private:

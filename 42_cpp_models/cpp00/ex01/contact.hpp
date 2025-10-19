@@ -6,15 +6,14 @@
 # include <string>
 # include <unistd.h>
 
-using namespace std;
 
 class Contact {
     private:
-        string  firstName;
-        string  lastName;
-        string  nickName;
-        string  phoneNumber;
-        string  darkestSecret;
+        std::string  firstName;
+        std::string  lastName;
+        std::string  nickName;
+        std::string  phoneNumber;
+        std::string  darkestSecret;
         int index;
     
     public:
@@ -22,18 +21,18 @@ class Contact {
         ~Contact();
 
         // getters
-        string  getFirstNamme() const;
-        string  getLastName() const;
-        string  getNickName() const;
-        string  getPhoneNumber() const;
-        string  getDarkestSecret() const;
+        std::string  getFirstName() const;
+        std::string  getLastName() const;
+        std::string  getNickName() const;
+        std::string  getPhoneNumber() const;
+        std::string  getDarkestSecret() const;
 
         // setters
-        void  setFirstName(const string& first_name);
-        void  setLastName(const string& last_name);
-        void  setNickName(const string& nick_name);
-        void  setPhoneNumber(const string& phone_number);
-        void  setDarkestSecret(const string& darkest_secret);
+        void  setFirstName(const std::string& first_name);
+        void  setLastName(const std::string& last_name);
+        void  setNickName(const std::string& nick_name);
+        void  setPhoneNumber(const std::string& phone_number);
+        void  setDarkestSecret(const std::string& darkest_secret);
 };
 
 #endif

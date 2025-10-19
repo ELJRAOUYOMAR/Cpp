@@ -3,30 +3,30 @@
 # include <stdlib.h>
 
 void    empty_msg();
-bool    isValidInput(const string& input);
-string  getInput(const string &prompt);
+bool    isValidInput(const std::string& input);
+std::string  getInput(const std::string &prompt);
 void    addContact(PhoneBook &phonebook);
 void    searchContact(PhoneBook& phonebook);
 
 int main()
 {
     PhoneBook phonebook;
-    string  command;
+    std::string  command;
 
     sleep(1);   // will be deleted
     system("clear");
     sleep(1);
-    cout << "welome to 80s, PhoneBook app!!!" << endl << endl;
+    std::cout << "welome to 80s, PhoneBook app!!!" << std::endl << std::endl;
     sleep(2);
-    cout << "You can Tap one of these commands:\n-ADD\n-SEARCH\n-EXIT" << endl;
+    std::cout << "You can Tap one of these commands:\n-ADD\n-SEARCH\n-EXIT" << std::endl;
     
     while (true)
     {
-        cout << "Enter a command\n";
-        getline(cin, command);
-        if (cin.eof())
+        std::cout << "Enter a command\n";
+        std::getline(std::cin, command);
+        if (std::cin.eof())
         {
-            cout << "Exiting..." << endl;
+            std::cout << "Exiting..." << std::endl;
             break;
         }
 
@@ -37,13 +37,13 @@ int main()
             searchContact(phonebook);
         else if (command == "EXIT")
         {
-            cout << "have a Nice time" << endl;
+            std::cout << "Exiting with EXIT command" << std::endl;
             break;
         }
         else
         {
             system("clear");
-            cout << "for now, we have just three commands\n-ADD-SEARCH-EXIT\n";
+            std::cout << "for now, we have just three commands\n-ADD-SEARCH-EXIT\n";
         }
     }
     return (0);
@@ -52,7 +52,7 @@ int main()
 void    addContact(PhoneBook &phonebook)
 {
     Contact contact;
-    string input;
+    std::string input;
 
     do
     {
@@ -95,54 +95,53 @@ void    addContact(PhoneBook &phonebook)
 
 void    searchContact(PhoneBook& phonebook)
 {
-    string input;
+    std::string input;
     int index;
 
     if (phonebook.getContactCount() == 0)
     {
-        cout << "no contact available!!!" << endl;
+        std::cout << "no contact available!!!" << std::endl;
         return ;
     }
     phonebook.displayContacts();
-    cout << "Enter an index of a specific contact" << endl;
-    getline(cin, input);
+    std::cout << "Enter an index of a specific contact" << std::endl;
+    std::getline(std::cin, input);
     try {
         // convert the std::string to a C-style string using .c_str() before passing it to atoi.
         index = atoi(input.c_str());
+        // index = std::stoi(input);
     }
-    catch (exception& e) {
-        cout << "The Index should be number!!!\n, try to enter a valid number" << endl;
+    catch (std::exception& e) {
+        std::cout << "The Index should be number!!!\n, try to enter a valid number" << std::endl;
         return ;
     }
     phonebook.displayContactInfo(index);
 
 }
 
-string  getInput(const string &prompt)
+std::string  getInput(const std::string &prompt)
 {
-    string input;
+    std::string input;
     
-    cout << prompt;
-    getline(cin, input);
+    std::cout << prompt;
+    std::getline(std::cin, input);
     return input;
 }
 
-bool    isValidInput(const string& input)
+bool    isValidInput(const std::string& input)
 {
     if (input.empty())
         return false;
-    
     // check if input has a charactere not just whitespace
     for (size_t i = 0; i < input.length(); i++)
     {
         if (input[i] != ' ' && input[i] != '\t')
             return  true;
     }
-
     return false;
 }
 
 void    empty_msg()
 {
-    cout << "at least one charactere, try again" << endl;
+    std::cout << "at least one charactere, try again" << std::endl;
 }
