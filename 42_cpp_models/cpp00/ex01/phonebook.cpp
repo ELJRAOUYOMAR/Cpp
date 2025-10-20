@@ -3,7 +3,7 @@
 
 PhoneBook::PhoneBook() {
     contactCount = 0;
-    oldestContactIndex = 0;
+    // oldestContactIndex = 0;
 }
 
 PhoneBook::~PhoneBook() {}
@@ -26,7 +26,7 @@ void PhoneBook::addContact(const Contact& contact)
     //     oldestContactIndex = (oldestContactIndex + 1) % 8;
     // }
 
-std::string trancString(const std::string& str)
+std::string trancatString(const std::string& str)
 {
     if (str.length() > 10)
         return str.substr(0, 9) + ".";
@@ -42,15 +42,15 @@ void PhoneBook::displayContacts()
     for (int i = 0; i < contactCount; i++)
     {
         std::cout << std::setw(10) << i << "|"
-             << std::setw(10) << trancString(contacts[i].getFirstName()) << "|"
-             << std::setw(10) << trancString(contacts[i].getLastName())  << "|"
-             << std::setw(10) << trancString(contacts[i].getNickName())  << std::endl;
+             << std::setw(10) << trancatString(contacts[i].getFirstName()) << "|"
+             << std::setw(10) << trancatString(contacts[i].getLastName())  << "|"
+             << std::setw(10) << trancatString(contacts[i].getNickName())  << "|" <<std::endl;
     }
 }
 
 void PhoneBook:: displayContactInfo(int idx) const{
-    if (idx < 0 || idx >= contactCount){
-        std::cout << "Invalid idx" << std::endl;
+    if (idx < 0 || idx >= contactCount || !isdigit(idx)){
+        std::cout << "Invalid idx, try again" << std::endl;
         return ;
     }
     std::cout << "First Name: " << contacts[idx].getFirstName() << std::endl;

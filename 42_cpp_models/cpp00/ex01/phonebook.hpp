@@ -11,7 +11,7 @@ class PhoneBook {
     private:
         Contact contacts[8];
         int contactCount;
-        int oldestContactIndex;
+        // int oldestContactIndex;
 
     public:
         PhoneBook();
