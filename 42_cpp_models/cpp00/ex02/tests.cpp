@@ -11,10 +11,12 @@
 #include <algorithm>
 #include <functional>
 #include "Account.hpp"
-
+# include <iostream>
+#include <ctime>
 
 int		main( void ) {
 
+	time_t now = time(0);
 	typedef std::vector<Account::t>							  accounts_t;
 	typedef std::vector<int>								  ints_t;
 	typedef std::pair<accounts_t::iterator, ints_t::iterator> acc_int_t;
