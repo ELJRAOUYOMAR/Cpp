@@ -9,6 +9,8 @@ int main()
     pair<std::string, int> student;
     // vector<student> students; // false
     vector<pair<string, int>> students;
+    // nested pair 
+    pair<string, pair<int, string>> thing("something", {12, "something in nested pair"});
     string name;
     int score;
 
@@ -41,6 +43,11 @@ int main()
     Pair[2] = make_pair(3, "Bonjour");
     for (int i = 0; i< sizeof(Pair) / sizeof(Pair[0]); i++)
         cout << Pair[i].first << "   " << Pair[i].second << " \n";
+    
+    cout << "##########  nested pair  ###########\n";
+    cout << "the first element " << thing.first << endl;
+    cout << "the first elements in nested pair " << thing.second.first << endl;
+    cout << "the second elements in nested pair " << thing.second.second << endl;
 
     return 0;
 }
