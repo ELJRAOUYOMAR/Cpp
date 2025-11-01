@@ -1,7 +1,7 @@
 # include "contact.hpp"
 # include "phonebook.hpp"
 # include <stdlib.h>
-
+# include <string>
 void    empty_msg();
 bool    isValidInput(const std::string& input);
 std::string  getInput(const std::string &prompt);
@@ -106,15 +106,20 @@ void    searchContact(PhoneBook& phonebook)
     phonebook.displayContacts();
     std::cout << "Enter an index of a specific contact" << std::endl;
     std::getline(std::cin, input);
-    try {
-        // convert the std::string to a C-style string using .c_str() before passing it to atoi.
-        index = atoi(input.c_str());
-        // index = std::stoi(input);
+    if (input.empty())
+    {
+        std::cout << "Enter a valid number." << std::endl;
+        return;
     }
-    catch (std::exception& e) {
-        std::cout << "The Index should be number!!!\n, try to enter a valid number" << std::endl;
-        return ;
+    for (size_t i = 0; i < input.length(); i++)
+    {
+        if (!isdigit(input[i]))
+        {
+            std::cout << "the input should be number!!!" << std::endl;
+            return;
+        }
     }
+    index = atoi(input.c_str());
     phonebook.displayContactInfo(index);
 
 }

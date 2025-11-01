@@ -49,7 +49,7 @@ void PhoneBook::displayContacts()
 }
 
 void PhoneBook:: displayContactInfo(int idx) const{
-    if (idx < 0 || idx >= contactCount || !isdigit(idx)){
+    if (idx < 0 || idx >= contactCount || idx > 8) {
         std::cout << "Invalid idx, try again" << std::endl;
         return ;
     }
