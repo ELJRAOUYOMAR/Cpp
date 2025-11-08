@@ -5,6 +5,7 @@
  * Namespace is like a special container or a label that holds a group
   of names - like variables, functions, or classes - to avoid confusion when we
  have the same name used in different parts of the program.
+ * link: https://www.geeksforgeeks.org/cpp/namespace-in-c/
 */
 namespace scope {
     void just_hello() {
