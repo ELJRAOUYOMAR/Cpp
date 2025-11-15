@@ -303,4 +303,17 @@ you can see this link
 [copy constructor by geeksforgeeks]("https://www.geeksforgeeks.org/cpp/copy-constructor-in-cpp/")
 
 
+# CPP 42 modules
+## cpp00
+
+## cpp01
+
+## cpp02
+### Ad-hoc Polymorphism 
+Ad-hoc Polymorphism, also known as `fucntion overloading` or `operator overloading`, allows multiple functions or operators to share the same name but differ in their parameter types or numbers of params. the appropriate function is selected at `compile-time` based on the arguments provided.
+#### Key Features
+- `Compile-time resolution`: The correct function is determined during compilation (static dispatch)
+- `Same name, different signatures`: Functions differ by parameter types, number, or order
+- `Type-specific behavior`: Each overload can have completely different implementations
+
 # STL(Standard Template Library)
