@@ -18,12 +18,18 @@ int main( int ac, char **av )
     switch (level_num) {
         case 0:
             harl.complain("DEBUG");
+            harl.complain("INFO");
+            harl.complain("WARNING");
+            harl.complain("ERROR");
             break;
         case 1:
             harl.complain("INFO");
+            harl.complain("WARNING");
+            harl.complain("ERROR");
             break;
         case 2:
             harl.complain("WARNING");
+            harl.complain("ERROR");
             break;
         case 3:
             harl.complain("ERROR");
