@@ -7,5 +7,5 @@ Fixed::Fixed() {
 }
 
 Fixed::Fixed(const int& value) {
-    value = value 
+    this->_value = value;   
 }

@@ -309,11 +309,12 @@ you can see this link
 ## cpp01
 
 ## cpp02
-### Ad-hoc Polymorphism 
-Ad-hoc Polymorphism, also known as `fucntion overloading` or `operator overloading`, allows multiple functions or operators to share the same name but differ in their parameter types or numbers of params. the appropriate function is selected at `compile-time` based on the arguments provided.
-#### Key Features
-- `Compile-time resolution`: The correct function is determined during compilation (static dispatch)
-- `Same name, different signatures`: Functions differ by parameter types, number, or order
-- `Type-specific behavior`: Each overload can have completely different implementations
+
+### Fixed point numbers Vs Floating point numbers
+
+[Fixed point numbers(youtube channel)](https://www.youtube.com/watch?v=QFlbvSeBkwY&list=PLTd6ceoshprcpen2Jvs_JiuvWvqIAkzea&index=4)
+
+### floating point numbers 
+[Flaoting point numbers(youtube channel)](https://www.youtube.com/watch?v=L8OYx1I8qNg)
 
 # STL(Standard Template Library)
