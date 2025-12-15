@@ -12,7 +12,7 @@ int value = *ptr; // * dereferences pointer
 
 **In C++ - Same uses PLUS new ones:**
 ## 1. References (&) - New in C++
-```C
+```C++
 int x = 10;
 int &ref = x;   // & creates a reference(alias) to x
 
@@ -267,6 +267,8 @@ you can change the padding character with With `setfill`
 ## Object Oriented Programming(OOP)
 There are many resources that cover the main concepts of OOP, such as inheritance and abstraction. Here, we'll focus specifically on some of the lesser-known or more subtle aspects of object-oriented programming.
 ### `this` pointer
+`this` == pointer to the current object
+
 [geeksforgeeks]("https://www.geeksforgeeks.org/cpp/this-pointer-in-c/")
 ### Default Copy Constructor 
 There are four types of constructors in C++: default, parameterized, copy, and move (introduced in C++11). In this section, we will focus on the copy constructor.

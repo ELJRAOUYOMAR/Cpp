@@ -23,7 +23,7 @@ int main()
 
     // If speak() were not virtual, the output would be:
     // Animal makes a sound
-
+    
     delete animal;
     return 0;
 }
