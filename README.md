@@ -309,6 +309,178 @@ you can see this link
 ## cpp00
 
 ## cpp01
+### pointer to members
+
+A *pointer to member* is a special type of pointer in c++. unlike a standard pointer that points to a specific memory adress(like a specific integer in memory), a pointer to member points to a *specific member of a class structure*.
+It does not point to an object instance. instead, it acts like an *offset* or an *index* within the class layout.
+Think of a regular pointer as an address to a specific house. A *pointer to a member* is more like an offset or a "blueprint" instruction—it says, "once you arrive at a house, go to the second bedroom."
+
+#### *. Pointer to Data Members:* 
+
+It stores the *byte offset* of that member relative to the start of the object. This offset is the same for every instance of the class.simply. a pointer to data member stores the relative position of a member within any abject of that class.
+
+*syntax*
+
+- Declaration: `Data_Type Class_Name::*Pointer_Name`;
+- Assignment: `Pointer_Name = &Class_Name::Member_Name`;
+- Accessing: Use the `.*` operator (for objects) or `->*` operator (for pointers to objects).
+
+the *offset* is the number of bytes you have to skip from the very beginning of an object to find a specific piece of data inside it. when you create a class, the compiler arranges the data members one after another in memory, each member lives at a specific *distance* from the start.
+*Example:*
+```c++
+struct MixedData {
+    char   a;  // 1 byte
+    double b;  // 8 bytes
+    int    c;  // 4 bytes
+};
+```
+| Member     | Size (bytes) | Offset (bytes) | Explanation |
+|------------|--------------|----------------|-------------|
+| `char a`   | 1            | 0              | Always starts at the beginning of the structure. |
+| *(padding)* | 7            | —              | The compiler inserts 7 bytes so the `double` can start at an address divisible by 8. |
+| `double b` | 8            | 8              | Starts at offset 8, which is the next 8-byte boundary required for `double`. |
+| `int c`    | 4            | 16             | Starts at offset 16. This is divisible by 4, satisfying `int` alignment. |
+| *(padding)* | 4            | —              | Added at the end so the total struct size is a multiple of 8 (total size = 24 bytes). |
+
+you can use the `offsetof` macro from `<cstddef>` to prove this. this macro return exactly what a *pointer to data member* stores internally
+```c++
+#include <iostream>
+#include <cstddef> // Required for offsetof
+
+struct MixedData {
+    char a;
+    double b;
+    int c;
+};
+
+int main() {
+    std::cout << "Offset of a: " << offsetof(MixedData, a) << " bytes\n"; // 0
+    std::cout << "Offset of b: " << offsetof(MixedData, b) << " bytes\n"; // 8
+    std::cout << "Offset of c: " << offsetof(MixedData, c) << " bytes\n"; // 16
+    
+    std::cout << "Total Size: "  << sizeof(MixedData) << " bytes\n";      // 24
+    return 0;
+}
+```
+
+*Remember: Paking your data*
+
+if you change the order of variables, you can actually change the offsets ad save memory
+if we move the `double` to the top:
+```c++
+struct Optimized {
+    double b; // Offset 0
+    int    c; // Offset 8
+    char   a; // Offset 12
+}; // Total size: 16 bytes (instead of 24!)
+```
+
+by putting the largest items first, you reduce the amount  of *padding* the compiler has to insert.
+
+*why all of this matters for pointer to members*
+imagine we have this struct
+```cpp
+class Player {
+public:
+    int id;      // 4 bytes
+    int health;  // 4 bytes
+    int score;   // 4 bytes
+};
+```
+if the computer places a `Player` object at memory adress 1000, here is how the data is laid out:
+| Member  | Memory Address | Distance from Start (Offset) |
+|---------|----------------|-------------------------------|
+| `id`    | 1000           | 0 bytes                       |
+| `health`| 1004           | 4 bytes                       |
+| `score` | 1008           | 8 bytes                       |
+
+when you write `int Player::*ptr = &Player::score;`, the variable `ptr` doesn't know about adress 1000, it only knows the number 8.
+
+*how the `.*` operator uses the offset*
+when you actually use the pointer with an object:
+```c++
+Player p1;            // Suppose p1 is at address 2000
+int Player::*ptr = &Player::score; // ptr holds the offset "8"
+
+std::cout << p1.*ptr;
+```
+*behind the scenes, the computer does this math:*
+1. find the start of `p1`(adress 2000).
+2. look at `ptr` to see the offset(8 bytes).
+3. add them together: 2000 + 8 = 2008
+4. Go to adresse 2008 and read the integer there.
+
+
+
+#### *. Pointer to Member function:* 
+It stores the actual adress of the function(for non-virtual functions) or an index into the virtual table(for virtual functions). However, to call it, you must bind it to a specific object(to privide the `this` pointer).
+
+*syntax*
+- *Declaration*: `Return_type (Class_Name::*Pointer_Name)(Arguments);`
+- *Assignment*: `Pointer_Name = &Class_Name::Function_Name;`
+```c++
+class Robot {
+public:
+    void move() { std::cout << "Moving!"; }
+};
+
+int main() {
+    // Declare and assign
+    void (Robot::*funcPtr)() = &Robot::move;
+
+    Robot myBot;
+    // Call using the .* operator
+    (myBot.*funcPtr)(); 
+}
+```
+*Note*: The parentheses around `(myBot.*funcPtr)` are mandatory because the function call operator `()` has higher precedence than the `.*` operator.
+
+*The key difference: the `this` pointer*
+- regular function: `void hello()` -> just code in memory
+- member function: `void Player::run()` -> actually looks like `void run(Player* this)`
+because of this, you can't use a normal function pointer to point to a member function. you need a pointer that knows it must be combines with an object provide that `this` pointer.
+```c++
+class Machine {
+public:
+    void start() { std::cout << "Starting...\n"; }
+    void stop()  { std::cout << "Stopping...\n"; }
+};
+
+int main() {
+    // 1. Declare a pointer to a member function of Machine
+    // that returns void and takes no arguments.
+    void (Machine::*action)();
+
+    // 2. Point it to the start function
+    action = &Machine::start;
+
+    Machine myMachine;
+
+    // 3. Call it! (The parentheses around (myMachine.*action) are required)
+    (myMachine.*action)(); 
+
+    // 4. Point it to something else
+    action = &Machine::stop;
+    (myMachine.*action)();
+}
+```
+*what is actually inside the pointer*
+if a data member pointer is an offset, the member function pointer is usually a small structure(often 16 bytes on 64-bit systems) containing:
+1. *function adresse*: the memory adresse of the code.
+2. *virtual table offset*: if the function is `virtual`, it doesn't store a direct adresse. instead, it stores an index into the `vtable`(a list of virtual functions) so that c++ polymorphis still works.
+
+
+
+#### *Quick Comparaison*
+
+| Feature | Standard Pointer (`T*`) | Pointer to Data Member (`T Class::*`) | Pointer to Member Function (`R (Class::*)(Args...)`) |
+|-------|------------------------|--------------------------------------|-----------------------------------------------------|
+| **Points to** | Absolute memory address of an object | Offset of a data member within a class | Function address or v-table index |
+| **Needs object?** | No | Yes (to access the member) | Yes (to call the method) |
+| **Access / Call operator** | `*` or `->` | `.*` or `->*` | `.*` or `->*` |
+
+
+
 
 ## cpp02
 

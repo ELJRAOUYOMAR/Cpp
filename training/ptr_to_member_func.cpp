@@ -18,6 +18,13 @@ public:
 
 int division(int a, int b) { return a / b; }
 
+class Player {
+public:
+    void showScore() const {
+        std::cout << "Score!" << std::endl;
+    }
+};
+
 
 
 int main()
@@ -42,4 +49,15 @@ int main()
     int(*func_operation)(int, int);
     func_operation = division; // or &division
     cout << "division: " << func_operation(9, 3) << endl; // 3
+
+    std::cout << "##############################" << std::endl; 
+    Player p;
+
+    // pointer to member function
+    void (Player::*funcPtr)() const = &Player::showScore;
+
+    // call trough object
+    (p.*funcPtr)(); // score!
+
+    return 0;
 }

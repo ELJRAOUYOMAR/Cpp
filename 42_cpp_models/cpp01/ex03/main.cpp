@@ -2,6 +2,11 @@
 # include "HumanA.hpp"
 # include "HumanB.hpp"
 
+
+/* 
+ * Use reference if an object must always exist.
+ * Use pointer if an object is optional or set later.
+*/
 int main()
 {
     {
