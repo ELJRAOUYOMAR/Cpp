@@ -1,10 +1,11 @@
 #include <iostream>
 
 
-class Player{
-    public:
-        int score;
-        std::string str = "hello"; 
+struct Player{
+    // public:
+        int t; // 0
+        int score; //4 
+        // std::string str = "hello"; 
 };
 
 int main()
@@ -13,9 +14,11 @@ int main()
     p.score = 42;
 
     // pointer to data member
-    std::string Player::*ptr = &Player::str;
+    int Player::*ptr = &Player::score;
 
     // access throuh object
     std::cout << p.*ptr << std::endl;   // 42
     return 0;
 }
+
+struct 

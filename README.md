@@ -309,6 +309,41 @@ you can see this link
 ## cpp00
 
 ## cpp01
+
+### allocation and free in c++(new & delete)
+`new` is an operator that performs two things:
+**1. allocates memory**(usually from the heap/ free store)
+**2. constructs an object** in that memory(calls the constructor)
+**simple example**
+```c++
+int *p = new int(42);
+```
+what happens internally:
+1. enough memory for an `int` is allocated
+2. the `int` is initialized with value `42`
+3. the adresse is returned and stored in `p`
+Equivalent low-level idea:
+```c++
+void *raw = operator new(sizeof(int));
+int *p = static_cast<int *>(raw);
+*p = 42; // constructor / initialization
+```
+
+**what `delete` does in c++
+`delete` also performs two things:
+**1. Destroys the object**(calls the destructor)
+**2. releases the memory** back to the free store
+```c++
+delete p
+```
+**internally**
+1. calls p->~int()(no-op for int)
+2. calls `operator delete(p)` 
+
+`no-op` means `no operation`, it means nothing actually happens, so when we said `p->~int()`(no-op for int), that's mean
+- the destructor call exists conceptually
+- but for `int`, it does nothing
+ 
 ### pointer to members
 
 A *pointer to member* is a special type of pointer in c++. unlike a standard pointer that points to a specific memory adress(like a specific integer in memory), a pointer to member points to a *specific member of a class structure*.
@@ -388,7 +423,7 @@ public:
 };
 ```
 if the computer places a `Player` object at memory adress 1000, here is how the data is laid out:
-| Member  | Memory Address | Distance from Start (Offset) |
+| Member  | Memory Address | Distance from Start (Offset)  |
 |---------|----------------|-------------------------------|
 | `id`    | 1000           | 0 bytes                       |
 | `health`| 1004           | 4 bytes                       |
@@ -486,9 +521,34 @@ if a data member pointer is an offset, the member function pointer is usually a 
 
 ### Fixed point numbers Vs Floating point numbers
 
-[Fixed point numbers(youtube channel)](https://www.youtube.com/watch?v=QFlbvSeBkwY&list=PLTd6ceoshprcpen2Jvs_JiuvWvqIAkzea&index=4)
+- [Fixed point numbers(youtube channel)](https://www.youtube.com/watch?v=QFlbvSeBkwY&list=PLTd6ceoshprcpen2Jvs_JiuvWvqIAkzea&index=4)
 
-### floating point numbers 
-[Flaoting point numbers(youtube channel)](https://www.youtube.com/watch?v=L8OYx1I8qNg)
+- [Flaoting point numbers(youtube channel)](https://www.youtube.com/watch?v=L8OYx1I8qNg)
+
+- [A Tutorial on Data Representation
+Integers, Floating-point Numbers, and Characters](https://www3.ntu.edu.sg/home/ehchua/programming/java/datarepresentation.html)
+
+#### Assignment operator( operator= )
+It is a member function used to copy or move values from one object to an already existing object.
+
+**1. Copy Assignment Operator**
+
+The copy assignment operator is used to replace the data of an existing object with that of another object of the same class.
+- **Syntax**: `ClassName& operator=(const ClassName& other)`.
+- **Return Value*:* It should return a reference to the current object (`*this`) to allow for assignment chaining (e.g., `a = b = c`).
+- *Deep Copy*: Overloading is necessary when your class uses dynamic memory (pointers). The default compiler-provided version only performs a "shallow copy," which can lead to memory leaks or double-free errors. 
+
+2. Move Assignment Operator(c++11 and newer)
+Introduced in 2011, this operator transfers ownership of resources (like memory) from a temporary object to an existing one, avoiding expensive copies.
+- **Syntax**: `ClassName& operator=(ClassName&& other)`.
+- **Process**: It typically "steals" the resources from the source object and leaves the source in a valid but indeterminate state (e.g., setting its pointer to nullptr). 
+
+3. Implementation Best Practice
+
+When overloading `operator=`, follow these essentiel steps to ensure reliability:
+- **Check for Self-Assignment**: Always verify if the object is being assigned to itself (e.g., `a = a`) by comparing addresses: `if (this == &other) return *this;`.
+- **Free Existing Resources**: Before copying new data, deallocate any memory the current object already holds.
+-* *Return `*this`**: End the function by returning a reference to the current object. 
+
 
 # STL(Standard Template Library)

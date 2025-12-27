@@ -7,6 +7,9 @@ public:
     virtual void speak() {
         cout << "Animal makes a sound" << endl;
     }
+    // we can write 
+    virtual void speak() = 0; // this will skip this member fucntion because it's virtual
+
 };
 
 class Dog: public Animal {

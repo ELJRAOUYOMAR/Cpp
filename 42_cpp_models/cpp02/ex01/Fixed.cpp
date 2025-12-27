@@ -21,11 +21,21 @@ Fixed::~Fixed() {
     std::cout << "Destructor called" << std::endl;
 }
 
-Fixed& Fixed::operator=(const Fixed& other) {
-    cout << "Copy assignment operator called" << endl;
-    if (this != &other)
-        this->_value = other._value;
-    return *this;
+// first version: without swap 
+// Fixed& Fixed::operator=(const Fixed& other) {
+//     cout << "Copy assignment operator called" << endl;
+//     if (this != &other)
+//         this->_value = other._value;
+//     return *this;
+// }
+
+void Fixed::swap(Fixed& first, Fixed& other) {
+    std::swap(first._value, other._value);
+}
+
+Fixed& Fixed::operator=(Fixed other) { // Note: pass by Value createsa copy 
+    Fixed::swap(*this, other); // swap our data with the copy
+    return *this; // 'other' is destroyed automatically
 }
     
 float Fixed::toFloat( void ) const {

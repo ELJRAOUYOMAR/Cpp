@@ -14,7 +14,9 @@ public:
     Fixed(const int value);
     Fixed(const float value);
     Fixed(const Fixed& other);
-    Fixed& operator=(const Fixed& other);
+    void swap(Fixed& first, Fixed& other);
+    Fixed&  operator=(Fixed other);
+    // Fixed& operator=(const Fixed& other);
     ~Fixed();
     float toFloat( void ) const;    
     int toInt( void ) const;
