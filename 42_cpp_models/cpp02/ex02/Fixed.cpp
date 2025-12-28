@@ -21,7 +21,14 @@ Fixed& Fixed::operator=(const Fixed& other) {
         this->_value = other._value;
     return *this;
 }
-    
+
+// we don't use the right shift operator >> becuase it works on integer type, not floating-point types.
+/*
+For integers, these give the same result:
+int a = 384;
+int result1 = a >> 8;           // = 1
+int result2 = a / (1 << 8);     // = 1  (same!)
+*/
 float Fixed::toFloat( void ) const {
     return float(this->_value) / (1 << _fractional);
 }
