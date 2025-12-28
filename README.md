@@ -528,6 +528,115 @@ if a data member pointer is an offset, the member function pointer is usually a 
 - [A Tutorial on Data Representation
 Integers, Floating-point Numbers, and Characters](https://www3.ntu.edu.sg/home/ehchua/programming/java/datarepresentation.html)
 
+1. Fixed-Point numbers
+in fixed-point, a specific number of buts are reserved for the integer part and a specific number for the fractional part. The "decimal point" is always in the same place.
+**- Structure:** `[Integer bits] . [Fractional Bits]`
+**- Exampple:** if we use 8bits and decide the point is in the middle(4.4 format), the number 5.25 is stored as the integer `84`($5 \times 2^4 + 0.25 \times 2^4$). 
+
+2. Floating-point numbers
+Floating-point uses a formula similar to scientific notation to represent numbers. the decimal point "floats" depending on the magnitude of the number.
+- Structure: `[Sign] [Exponent] [Mantissa]`
+- Formula: $\text{Value} = \text{Sign} \times \text{Mantissa} \times 2^{\text{Exponent}}$
+- Example: The number **0.00525** and **525,000** can both be represented using the same number of bits because the exponent adjusts the scale.
+
+The reason both numbers can use the same number of bits is that they share the same "significant digits" (the **mantissa**); only their "scale" (the **exponent**) is different.
+
+**Scientific Notation Analogy**
+to understand the example, let's look at $0.00525$ and $525,000$ in base-10 scientific notation:
+| Number   | Scientific Notation | Mantissa | Exponent |
+|----------|---------------------|----------|----------|
+| 0.00525  | 5.25 × 10⁻³          | 5.25     | −3       |
+| 525,000  | 5.25 × 10⁵           | 5.25     | +5       |
+
+In both cases, the computer only needs to store the digits 525. The "size" of the number is handled entirely by changing the exponent.
+
+in a computer, a `float` typically uses **32 bits**.
+- 23 bits are reserved for the mantissa.
+- 8 bits are reserved for the exponent. 
+
+Because $0.00525$ and $525,000$ have the same core digits ($525$), they use the exact same 23 bits in the mantissa section. The only difference in their 32-bit string is the value stored in the 8-bit exponent section.
+| Feature     | Fixed-Point                                                                 | Floating-Point                                                                 |
+|-------------|------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| Range       | Limited. Best for numbers within a known, small scale.                       | Enormous. Can represent atoms-to-galaxies distances.                           |
+| Precision   | Constant absolute error. The gap between numbers is always the same.         | Constant relative error. Precision is high for small numbers and low for huge ones. |
+| Complexity  | Simple. Uses standard integer hardware (ALU).                                | Complex. Requires a dedicated Floating Point Unit (FPU).                      |
+| Speed       | Faster on low-end hardware (microcontrollers).                               | Faster on modern PCs / gamer GPUs with dedicated FPUs.                        |
+| Use Case    | Money (cents), Embedded systems, Digital Signal Processing (DSP).            | Scientific simulations, 3D graphics, General-purpose computing.               |
+
+**Fixed-point in memory**
+in fixed-point, memory is treated just like an integer, but we "pretend" a decimal point exists at a specific bit position, this position is hard-coded by the programmer and never moves.
+
+**Example: Q16.16 Format (32-bit total)**
+- *16 bits* for the whole number (Integer part).
+- *16 bits* for the decimal part (Fractional part).
+
+**How it looks in bits for the number 5.5:**
+- **Integer part(5)**: `00000000 00000101`
+- **Fractional part(0.5)**: `10000000 00000000` (since s^-1 = 0.5)
+- **Final stored binary**: `00000000 00000101.10000000 00000000`
+
+**Note**: the computer doesn't actually store a "point" character. it just performs math as if the number were $5.5 \times 2^{16} = 360448$ and shifts it back later.
+
+**Floating-Point Memory Layout (IEEE 754)**
+the floating point as we have seen, stored in memory of three section(sign, exponent and the manstissa) `0 10000001 01100000000000000000000`
+
+**ALU Vs FPU**
+
+In computer architecture, the ALU(arithmetic logic unit) and the fpu(floating point unit) are the two "math engines  of a processeur. while they both fo math, they are built with built with entirely different "circuity" to handle fixed-point versus floating-point numbers.
+| Feature               | ALU (Fixed-Point)                              | FPU (Floating-Point)                                  |
+|-----------------------|-----------------------------------------------|-------------------------------------------------------|
+| Input Type            | Simple integers                               | Sign, Exponent, Mantissa                              |
+| Logic Step            | One-step (Add/Sub)                            | Multi-step (Align → Add → Normalize)                  |
+| Energy Use            | Low (very efficient)                          | High (complex circuitry uses more power)              |
+| Precision             | You control it via bit-shifting               | Hardware-controlled via IEEE rules                    |
+| Transcendental Math   | Not supported (sin/cos require software)      | Often has hardware support (e.g., square root, trig)  |
+
+
+### Orthodox Canonical Form
+it defines a set of member functions that must be implemented if your class handles ressources like dynamic memory, file handles, or network sockets.
+
+**Why we need it**
+the primary reason is **ressource managment**, By defalt, the c++ compiler generates these functions for you, however, the compler-generated versions perform a **shallow copy**.
+**the problem: shallow copy**
+if the class contains a pointer to memory on the heap, the default copy constructor just copies the momery adress(the pointer), not the data itself.
+this lead to two major disasters:
+- **dagling pointers**: if one object is destroyed, its destructor frees the memory, the other objecy now points to garbage memory  
+- **Double Free**: When the second object is destroyed, it tries to free the same memory address again, causing a program crash. 
+
+**The Solution: Deep Copy**
+Implementing the Orthodox Canonical Form allows you to perform a deep copy, where you allocate new memory for the destination object and copy the actual content over.
+```c++
+class MyString {
+private:
+    char* data;
+public:
+    // 1. Default Constructor
+    MyString() : data(nullptr) {}
+
+    // 2. Destructor (Cleanup)
+    ~MyString() {
+        delete[] data;
+    }
+
+    // 3. Copy Constructor (Deep Copy)
+    MyString(const MyString& other) {
+        data = new char[strlen(other.data) + 1];
+        strcpy(data, other.data);
+    }
+
+    // 4. Copy Assignment Operator
+    MyString& operator=(const MyString& other) {
+        if (this != &other) { // Self-assignment check
+            delete[] data;    // Free old memory
+            data = new char[strlen(other.data) + 1];
+            strcpy(data, other.data);
+        }
+        return *this;
+    }
+};
+```
+
+
 #### Assignment operator( operator= )
 It is a member function used to copy or move values from one object to an already existing object.
 
@@ -548,7 +657,7 @@ Introduced in 2011, this operator transfers ownership of resources (like memory)
 When overloading `operator=`, follow these essentiel steps to ensure reliability:
 - **Check for Self-Assignment**: Always verify if the object is being assigned to itself (e.g., `a = a`) by comparing addresses: `if (this == &other) return *this;`.
 - **Free Existing Resources**: Before copying new data, deallocate any memory the current object already holds.
--* *Return `*this`**: End the function by returning a reference to the current object. 
+-**Return `*this`**: End the function by returning a reference to the current object. 
 
 
 # STL(Standard Template Library)
