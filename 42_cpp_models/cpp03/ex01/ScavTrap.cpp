@@ -10,7 +10,7 @@ ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
     _hitPoint = 100;
     _energyPoint = 50;
     _attackDamage = 20;
-    std::cout << "ScavTrap " << _name << "is constructed" << std::endl;
+    std::cout << "ScavTrap " << _name << " is constructed" << std::endl;
 }
 
 ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other)
@@ -45,5 +45,5 @@ void ScavTrap::attack(const std::string& target) {
 }
 
 void ScavTrap::guardGate() {
-    std::cout << "ScavTrap" << _name << "is now in Gate keeper mode." << std::endl;
+    std::cout << "ScavTrap" << _name << " is now in Gate keeper mode." << std::endl;
 }

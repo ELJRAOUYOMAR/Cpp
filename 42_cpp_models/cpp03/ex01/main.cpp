@@ -1,5 +1,5 @@
 #include "ClapTrap.hpp"
-
+#include "ScavTrap.hpp"
 
 int main() {
     ClapTrap clap1("robot_1");
@@ -14,5 +14,11 @@ int main() {
     clap3 = clap1;
     clap3.attack("Enemy_2");
     
+    ScavTrap scavtrap1("scavtrap_1");
+    scavtrap1.attack("scavtrap 1 Enemy");
+    scavtrap1.takeDamage(30);
+    scavtrap1.beRepaired(10);
+    scavtrap1.guardGate();
+
     return 0;
 }
