@@ -25,3 +25,21 @@ ScavTrap ScavTrap::operator=(const ScavTrap& other) {
     }
     return *this;
 }
+
+void ScavTrap::attack(const std::string& target) {
+    if (_hitPoint == 0) {
+        std::cout << "ScavTrap " << _name << " can't attak because it has no hit point" << std::endl;
+        return ; 
+    }
+    if (_energyPoint == 0) {
+        std::cout << "ScavTrap " << _name << " can't attak because it has no energy point" << std::endl;
+        return ;
+    }
+    _energyPoint--;
+    std::cout << "ScavTrap " << _name << " attacks " << target 
+              << ", causing " << _attackDamage << " points of damage!" << std::endl;
+}
+
+void ScavTrap::guardGate() {
+    std::cout << "ScavTrap" << _name << "is now in Gate keeper mode." << std::endl;
+}
