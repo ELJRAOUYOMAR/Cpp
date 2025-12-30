@@ -7,7 +7,7 @@ Fixed::Fixed() {
 
 Fixed::Fixed(const Fixed& other) {
     std::cout << "Copy constructor called" << std::endl;
-    *this = other; // safe, calls operator=
+    *this = other; // safe, calls operator= // == this->operator=(other);
 }
 
 Fixed& Fixed::operator=(const Fixed& other) {
