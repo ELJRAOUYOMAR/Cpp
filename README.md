@@ -659,5 +659,297 @@ When overloading `operator=`, follow these essentiel steps to ensure reliability
 - **Free Existing Resources**: Before copying new data, deallocate any memory the current object already holds.
 -**Return `*this`**: End the function by returning a reference to the current object. 
 
+## cpp03
+
+Just inheritence and polymoephism, you can find them anywhere
+
+[polymorphism geeksforgeeks ressource](https://www.geeksforgeeks.org/cpp/cpp-polymorphism/)
+
+### virtual methods
+
+virtual is a keyword used to enable polymorphism and dynamic binding.
+
+When you declare a function as virtual in a base class, it tells the compiler to use runtime polymorphism — the actual function called is determined at runtime based on the object's actual type, not the pointer/reference type.
+
+in simple term, the keyword `virtual` is used to tell the compler: "Wait until the program is running to decide which function to call."
+
+Without virtual, C++ decides which function to use based on the type of the pointer (Compile-time). With virtual, it decides based on the actual object the pointer is looking at (Runtime).
+
+1. **The Problem: Static Linkage**
+
+Imagine you have a base class Animal and a derived class Dog.
+
+```cpp
+class Animal {
+public:
+    void makeSound() { cout << "Generic animal sound"; }
+};
+
+class Dog : public Animal {
+public:
+    void makeSound() { cout << "Woof!"; }
+};
+```
+
+If you create a Dog but point to it with an Animal pointer, the computer gets confused:
+
+```cpp
+Animal* myPet = new Dog();
+myPet->makeSound(); // Outputs: "Generic animal sound"
+```
+
+Even though the object is a Dog, the compiler sees an Animal* pointer and just calls the Animal version. This is called Static Linking.
+
+2. **2. The Solution: The virtual Keyword**
+
+By adding virtual to the base class, you tell C++ to look deeper into what the object actually is.
+```cpp
+class Animal {
+public:
+    virtual void makeSound() { cout << "Generic animal sound"; }
+};
+
+class Dog : public Animal {
+public:
+    void makeSound() override { cout << "Woof!"; } 
+};
+
+// Now...
+Animal* myPet = new Dog();
+myPet->makeSound(); // Outputs: "Woof!"
+```
+
+3. **Why is this useful?**
+
+This is the heart of Polymorphism. It allows you to create a list of different objects and treat them all the same way while letting them keep their unique behaviors.
+In C++, the keyword virtual is used to tell the compiler: "Wait until the program is running to decide which function to call."
+
+Without virtual, C++ decides which function to use based on the type of the pointer (Compile-time). With virtual, it decides based on the actual object the pointer is looking at (Runtime).
+
+1. The Problem: Static Linkage
+Imagine you have a base class Animal and a derived class Dog.
+
+```cpp
+class Animal {
+public:
+    void makeSound() { cout << "Generic animal sound"; }
+};
+
+class Dog : public Animal {
+public:
+    void makeSound() { cout << "Woof!"; }
+};
+```
+
+If you create a Dog but point to it with an Animal pointer, the computer gets confused:
+
+```cpp
+Animal* myPet = new Dog();
+myPet->makeSound(); // Outputs: "Generic animal sound" (Wait, what?)
+```
+
+Even though the object is a Dog, the compiler sees an Animal* pointer and just calls the Animal version. This is called Static Linking.
+
+2. The Solution: The virtual Keyword
+By adding virtual to the base class, you tell C++ to look deeper into what the object actually is.
+
+```Cpp
+class Animal {
+public:
+    virtual void makeSound() { cout << "Generic animal sound"; }
+};
+
+class Dog : public Animal {
+public:
+    void makeSound() override { cout << "Woof!"; } 
+};
+
+// Now...
+Animal* myPet = new Dog();
+myPet->makeSound(); // Outputs: "Woof!"
+```
+
+3. Why is this useful?
+
+This is the heart of Polymorphism. It allows you to create a list of different objects and treat them all the same way while letting them keep their unique behaviors.
+
+**Example:**
+
+- You have a list of `Shape*` pointers.
+- The list contains `Circle`, `Square`, and `Triangle`.
+- You can loop through the list and call .`draw()` on all of them.
+- Because .`draw()` is virtual, the Circle draws a circle, and the Square draws a square, even though they are all just "Shapes" in your list.
+
+#### Vtable (Virtual Table)
+
+A vtable is a static table of function pointers created by the compiler for each class that has virtual functions.
+
+- **What it is**: A simple array of function pointers.
+- **What it stores**: The addresses of the virtual functions that an object of that class should call.
+- **Quantity**: There is only one VTable per class (shared by all instances of that class).
+
+```cpp
+class Animal {
+public:
+    virtual void makeSound() { cout << "Generic sound"; }
+    virtual void move() { cout << "Moving"; }
+    void eat() { cout << "Eating"; }  // non-virtual
+};
+
+class Dog : public Animal {
+public:
+    void makeSound() override { cout << "Woof!"; }
+    void move() override { cout << "Running"; }
+};
+```
+
+**Animal's vtable:**
+```
+[0] -> Animal::makeSound()
+[1] -> Animal::move()
+```
+
+**Dog's vtable:**
+
+```markdown
+[0] -> Dog::makeSound()
+[1] -> Dog::move()
+```
+
+Each class gets one vtable shared by all objects of that class. Non-virtual functions like eat() aren't in the vtable.
+
+#### Vptr (Virtual Pointer)
+
+A vptr is a hidden pointer added by the compiler to each object of a class with virtual functions. It points to that class's vtable.
+
+```cpp
+Animal a;  // a has a vptr pointing to Animal's vtable
+Dog d;     // d has a vptr pointing to Dog's vtable
+```
+
+**How It Works at Runtime**
+
+```cpp
+Animal* ptr = new Dog();
+ptr->makeSound();
+```
+
+**Step-by-step execution:**
+1. Follow `ptr` to the object (a `Dog` object)
+2. Access the object's vptr (points to Dog's vtable)
+3. Look up `makeSound()` in the vtable (index 0)
+4. Call the function pointer found there → `Dog::makeSound()`
+
+**step-by-step example 2**
+1. The Call: You call ptr->func1();
+2. The Lookup: The program looks at the object's VPTR.
+3. The Jump: The VPTR leads the program to the correct VTable (either the Base or Derived one).
+4. The Execution: The program looks up the address in the table and executes that specific function.
+
+This is **called dynamic** dispatch or **late binding**.
+
+
+**Why not decide at compile time**
+
+because this is runtime phyporphism:
+
+```cpp
+Animal *a = new Dog();
+```
+
+at compile time:
+- compiler only knows `a` is `Animal*`
+
+At runtime: 
+- object is actyally `Dog`
+
+so C++ need a runtime lookup mechanism -> **vtable**
+
+**Key Takewaays**
+- **Memory Cost**: each object becomes slightly larger() 
+- **Base class** → has its own vtable
+- **Derived class** → has its own vtable
+
+**Very short analogy**
+- **vtable** -> manu of functions
+- **vptr** -> bookmark  to the correct menu
+- **virtual call** -> "check the manu first"
+
+##### **visualization of vtable and vptr with example**
+
+imagine this simple example:
+
+```cpp
+class Shape {
+public:
+    virtual void draw() { cout << "Drawing Shape"; }
+    virtual void area() { cout << "Calculating Area"; }
+};
+
+class Circle : public Shape {
+public:
+    void draw() override { cout << "Drawing Circle"; }
+    // Circle inherits area() from Shape (No override)
+};
+
+class Square : public Shape {
+public:
+    void draw() override { cout << "Drawing Square"; }
+    void area() override { cout << "Drawing Square Area"; }
+};
+```
+1. the vtable(stored in read-obly memory)
+the compile creates one table per class, each table lists the memory adresses of the functions that class should use.
+
+| Shape vtable | Circle vtable                  | Square vtable                     |
+|--------------|--------------------------------|-----------------------------------|
+| [0] → Shape::draw()  | [0] → Circle::draw()         | [0] → Square::draw()              |
+| [1] → Shape::area() | [1] → Shape::area() (Inherited) | [1] → Square::area() (Overridden) |
+
+2. the vptr and object memory layout
+every time you create an object, the compiler adds a hidden vptr  to that specific instance, this pointer tells the object which "menu"(vtable) to look at.
+
+**Case A: A Circle object**
+
+when you call `Shape *s = new Circle();`, the memory looks like this 
+
+```plaintext
+[ Circle Object in Heap ]
++-----------------------+
+| vptr -----------------|-----> [ Points to Circle vtable ]
++-----------------------+
+| (other data members)  |
++-----------------------+
+```
+
+- if you call `s->draw()`, it follows `vptr` -> `Circle vtable[0]` -> runs `Circle::draw()`.
+- if you call `s->area()`, it follows `vptr` -> `Circle vtable[1]` -> runs `Shape::area()`.
+
+**Case B: A Square objet**
+
+when you call `Shape *s = new Square();`: 
+
+```plaintext
+[ Square Object in Heap ]
++-----------------------+
+| vptr -----------------|-----> [ Points to Square vtable ]
++-----------------------+
+| (other data members)  |
++-----------------------+
+```
+
+- if you call `s->draw()`, it follow `vptr` -> `Square vtable[0]` -> runs `Square::draw()`.
+- if you call `s->area()`, it follow `vptr` -> `Square vtable[1]` -> runs `Square::area()`.
+
+**Summary of the "magic"**
+1. **Inheritance**: If a child doesn't override a function (like `Circle::area`), its vtable simply copies the address of the parent's function.
+2. **Overriding**: When a child overrides a function (like `Square::area`), the compiler replaces the parent's address with the child's address in that class's specific vtable.
+3. **Dynamic Dispatch**: At runtime, the program doesn't care what the pointer type is (`Shape*`); it only cares where the **vptr** inside the object is pointing.
+
+[geeksforgeeks vtable and vptr](https://www.geeksforgeeks.org/cpp/vtable-and-vptr-in-cpp/)
+
+
+
+
 
 # STL(Standard Template Library)
