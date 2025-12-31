@@ -700,7 +700,7 @@ myPet->makeSound(); // Outputs: "Generic animal sound"
 
 Even though the object is a Dog, the compiler sees an Animal* pointer and just calls the Animal version. This is called Static Linking.
 
-2. **2. The Solution: The virtual Keyword**
+2. **The Solution: The virtual Keyword**
 
 By adding virtual to the base class, you tell C++ to look deeper into what the object actually is.
 ```cpp
