@@ -14,10 +14,10 @@ using namespace std;
 }
  */
 class String {
-    char *data;
 public:
+    char *data;
     String(const char* str) {
-        data = "hh";
+        data = new char[strlen(str) + 1];
         strcpy(data, str);
     }
     // No user-defined copy constructor, compiler generates a shallow copy
@@ -32,10 +32,17 @@ public:
     }
 
     // the solution
-    // String(const String& other) {
-    //     data = new char[strlen(other.data) + 1];
-    //     strcpy(data, other.data);
-    // }
+    String(const String& other) {
+        data = new char[strlen(other.data) + 1];
+        strcpy(data, other.data);
+    }
+
+    // Safe method to modify data
+    void setData(const char* str) {
+        delete[] data;
+        data = new char[strlen(str) + 1];
+        strcpy(data, str);
+    }
 };
 
 int main()
@@ -45,11 +52,18 @@ int main()
 
     // Both s1.data and s2.data point to the same memory
     s1.show();
+    
     s2.show();
 
+    cout << "################\n";
+
+    // Using setData() is safe - deep copy means s1 and s2 have separate data
+    s2.setData("hi");
+    cout << "After setData:\n";
+    s1.show();
+    s2.show();
     // When main ends:
-    // s2 destructor deletes data
-    // then s1 destructor tries to delete the same memory again → dangling pointer & crash
+    // s1 and s2 destructors each delete their own separate memory → no crash!
     return 0;
 }
 

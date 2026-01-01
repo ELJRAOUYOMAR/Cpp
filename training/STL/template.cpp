@@ -23,16 +23,16 @@ public:
         return a - b;
     }
 
-    TC division(Tc a, TC b) {
+    TC division(TC a, TC b) {
         if (b == 0)
         {
-            cout << "divition by 0 !!!!!!!!!"  << endl;
+            cout << "division by 0 !!!!!!!!!"  << endl;
             return -1;
         }
         return a / b;
     }
 
-    TC multiplication(Tc a, TC b) {
+    TC multiplication(TC a, TC b) {
         return a * b;
     }
 };
@@ -50,6 +50,6 @@ int main()
     cout << floatCalculator.add(2.3, 2.3) << endl;
     cout << floatCalculator.substract(3.3, 2.2) << endl;
     
-    Calculator<int> 
+    // Calculator<int> 
     return 0;
 }

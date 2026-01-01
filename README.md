@@ -949,6 +949,8 @@ when you call `Shape *s = new Square();`:
 [geeksforgeeks vtable and vptr](https://www.geeksforgeeks.org/cpp/vtable-and-vptr-in-cpp/)
 
 
+### Cpp04
+
 
 
 

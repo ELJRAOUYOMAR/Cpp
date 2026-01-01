@@ -26,3 +26,41 @@ int main()
     }
     return 0;
 }
+
+/*
+int main()
+{
+    {
+        Weapon club = Weapon("crude spiked club");
+        HumanA bob("Bob", club);
+        bob.attack();
+        club.setType("some other type of club");
+        bob.attack();
+        std::cout << "club adresse: " << &club << std::endl;
+        std::cout << "bob adresse: " << &bob << std::endl;
+
+        std::cout << "#########################\n";
+    }
+    {
+        Weapon hh = Weapon("sdf");
+        HumanA as("hh", hh);
+        HumanA lk("sdfsdf", hh);
+        std::cout << "hh adresse: "  << &hh << std::endl;
+        std::cout << "hh adresse: "  << &as << std::endl;
+        std::cout << "lk adresse: "  << &lk << std::endl;
+
+        std::cout << "#########################\n";
+
+
+    }
+    {
+        Weapon club1 = Weapon("crude spiked club");
+        HumanB jim("Jim");
+        std::cout << "club1 adresse: "  << &club1 << std::endl;
+        std::cout << "Jim adresse: "  << &jim << std::endl;
+
+        std::cout << "#########################\n";
+    }
+    return 0;
+}
+*/
