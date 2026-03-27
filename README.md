@@ -952,6 +952,11 @@ when you call `Shape *s = new Square();`:
 ### Cpp04
 
 
+### CPP05
+
+#### Exceptions
+
+
 
 
 # STL(Standard Template Library)
