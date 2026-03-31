@@ -5,7 +5,7 @@
 class Form {
 private:
     const std::string &_name;
-    bool _is_signed;
+    bool _signed;
     const int _gradeToSign;
     const int _gradeToExec;
 
@@ -20,7 +20,7 @@ public:
         virtual const char* what() const throw(); 
     };
 
-    class GradeTooHighException : public std::exception {
+    class GradeTooLowException : public std::exception {
         virtual const char* what() const throw(); 
     };
 
