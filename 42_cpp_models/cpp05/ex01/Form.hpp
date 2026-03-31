@@ -1,6 +1,6 @@
 #include <iostream>
 #include <exception>
-
+#include "Bureaucrat.hpp"
 
 class Form {
 private:
@@ -16,6 +16,22 @@ public:
     Form& operator=(const Form& other);
     ~Form();
 
-    
+    class GradeTooHighException : public std::exception {
+        virtual const char* what() const throw(); 
+    };
 
+    class GradeTooHighException : public std::exception {
+        virtual const char* what() const throw(); 
+    };
+
+    // getters
+    const   std::string& getName()  const;
+    bool    isSigned()              const;
+    int     getGradeToSign()        const;
+    int     getGradeToExec()        const;
+
+    // sign the form
+    void beSigned(const Bureaucrat& b);
 };
+
+std::ostream& operator<<(std::ostream& os, Form& f);
