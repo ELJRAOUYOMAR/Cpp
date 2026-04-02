@@ -1,3 +1,4 @@
+#include "Bureaucrat.hpp"
 #include "Form.hpp"
 
 Form::Form() : _name("unkown"), _signed(false), _gradeToSign(150), _gradeToExec(150) {}

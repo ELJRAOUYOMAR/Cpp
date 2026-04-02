@@ -4,8 +4,8 @@
 #include <iostream>
 #include <exception>
 
-# define HIGH_GRADE "this grade is to high, it must be  greater or equal 1(>=1)"
-# define LOW_GRADE "this grade is to low, it must be fewer or equal to 150(<=150)"
+# define HIGH_GRADE "this grade is to high, it must be  greater or equal to 1(>=1)"
+# define LOW_GRADE "this grade is to low, it must be less than or equal to 150(<=150)"
 
 
 class Bureaucrat {
