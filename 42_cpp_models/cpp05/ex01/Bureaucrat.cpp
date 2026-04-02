@@ -1,6 +1,6 @@
-#include "Bureaucrat.hpp"
+#include "Form.hpp"
 
-Bureaucrat::Bureaucrat() : _name("someone"), _grade(150) {}
+Bureaucrat::Bureaucrat() : _name("unkown"), _grade(150) {}
 
 Bureaucrat::Bureaucrat(const std::string& name, int grade)
     : _name(name), _grade(grade) {
@@ -44,6 +44,18 @@ void Bureaucrat::decrementGrade() {
         throw GradeTooLowException();
     _grade++;
 }
+
+void Bureaucrat::signForm(Form& form) {
+    try {
+        form.beSigned(*this);
+        std::cout << _name << " signed " << form.getName() << std::endl;
+    }
+    catch (std::exception& e) {
+        std::cout << _name << " couldn't sign " << form.getName()
+                  << " because " << e.what() << std::endl;
+    }
+}
+
 std::ostream& operator<<(std::ostream& os, const Bureaucrat& b) {
     os << b.getName() << " with grade " << b.getGrade() << ".";
     return os;

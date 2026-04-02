@@ -1,48 +1,39 @@
-#include "Bureaucrat.hpp"
-
+#include "Form.hpp"
+#include <iostream>
 
 int main()
 {
-    
-    // valid infos
+    // Successed Test
     try {
-        Bureaucrat ahmed("ahmed", 4);
-        std::cout << ahmed << std::endl;
-        
-        ahmed.incrementGrade(); //3
-        std::cout << ahmed << std::endl;
+        Bureaucrat alice("Alice", 3);
+        Form rrf("RR-f42", 5, 10);
 
-        ahmed.decrementGrade(); // 4
-        std::cout << ahmed << std::endl;
+        std::cout << alice << std::endl;
+        std::cout << rrf << std::endl;
+
+        alice.signForm(rrf);
+        std::cout << rrf << std::endl;
     }
-    catch(std::exception& e) {
+    catch (std::exception& e) {
         std::cout << "Error: " << e.what() << std::endl;
     }
 
-    // Grade to high
+    // Failed Test
     try {
-        Bureaucrat karim("karim", 0);
-    }
-    catch(std::exception& e) {
-        std::cout << "Error: " << e.what() << std::endl; 
-    }
+        Bureaucrat bob("Bob", 75);
+        Form contract("Contract", 50, 10);
 
-    // Grade to low
-    try {
-        Bureaucrat yasser("yasser", 156);
-    }
-    catch(std::exception& e) {
-        std::cout << "Error: " << e.what() << std::endl; 
-    }
+        std::cout << bob << std::endl;
+        std::cout << contract << std::endl;
 
-    // increment past limit
-    try {
-        Bureaucrat yassin("yassin", 1);
-        yassin.incrementGrade(); // will be 0, throws
+        bob.signForm(contract);
+        std::cout << contract << std::endl;
     }
-    catch(std::exception& e) {
+    catch (std::exception& e) {
         std::cout << "Error: " << e.what() << std::endl;
     }
 
     return 0;
 }
+
+

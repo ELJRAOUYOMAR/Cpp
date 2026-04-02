@@ -15,7 +15,7 @@ using namespace std;
  */
 class String {
 public:
-    char *data;
+    char *data; 
     String(const char* str) {
         data = new char[strlen(str) + 1];
         strcpy(data, str);

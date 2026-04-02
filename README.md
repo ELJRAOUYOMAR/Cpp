@@ -955,8 +955,165 @@ when you call `Shape *s = new Square();`:
 ### CPP05
 
 #### Exceptions
+An exception is an error that occurs during program execution.
+Instead of crashing your program, C++ lets you:
+- detect errors
+- handle them safely
+- recover from them gracefully
 
 
+**1. Basic Syntax: try, catch, throw**
 
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    try {
+        int x = 10, y = 0;
+        if (y == 0)
+            throw "Division by zero!"; // Throw an exception
+        int result = x / y;
+    }
+    catch (const char* error) { // Catch the exception
+        cout << "Error caught: " << error << endl;
+    }
+    return 0;
+}
+```
+
+- **throw**: Signals that an error occurred
+- **try**: Block of code that might throw an exception
+- **catch**: Block that handles the exception
+
+**2. Exception Types**
+
+C++ allows you to throw any data type:
+
+```cpp
+try {
+    throw 42;           // int
+    throw "Error!";     // const char*
+    throw 3.14;         // double
+    throw MyException(); // custom class
+}
+catch (int e) { cout << "Integer: " << e; }
+catch (const char* e) { cout << "String: " << e; }
+catch (double e) { cout << "Double: " << e; }
+catch (MyException& e) { cout << "Custom: " << e; }
+```
+
+**3. Standard Exception Classes**
+
+C++ provides built-in exception classes in `<stdexcept>`:
+
+```cpp
+#include <stdexcept>
+
+try {
+    throw std::invalid_argument("Invalid input!");
+}
+catch (const std::invalid_argument& e) {
+    cout << "Caught: " << e.what() << endl; // what() returns error message
+}
+```
+
+**Common exceptions:**
+- `std::exception` - Base class for all standard exceptions
+- `std::invalid_argument` - Invalid function argument
+- `std::out_of_range` - Value outside valid range
+- `std::runtime_error` - Runtime problem
+- `std::logic_error` - Logic error in program
+
+**4. Custom Exception Classes**
+
+```cpp
+class CustomException : public std::exception {
+private:
+    string message;
+public:
+    CustomException(const string& msg) : message(msg) {}
+    
+    const char* what() const noexcept override {
+        return message.c_str();
+    }
+};
+
+try {
+    throw CustomException("Something went wrong!");
+}
+catch (const CustomException& e) {
+    cout << e.what() << endl;
+}
+```
+
+**5. Multiple catch Blocks**
+
+```cpp
+try {
+    // code that might throw
+}
+catch (const std::out_of_range& e) {
+    cout << "Out of range: " << e.what() << endl;
+}
+catch (const std::invalid_argument& e) {
+    cout << "Invalid argument: " << e.what() << endl;
+}
+catch (const std::exception& e) { // Catches all std::exception and derived
+    cout << "General exception: " << e.what() << endl;
+}
+catch (...) { // Catches ANY exception type
+    cout << "Unknown exception!" << endl;
+}
+```
+
+**6. The noexcept Specifier**
+
+Declares that a function doesn't throw exceptions:
+
+```cpp
+void safeFunction() noexcept {
+    // If this throws, program terminates immediately
+    cout << "This function is safe" << endl;
+}
+```
+
+**7. Rethrowing Exceptions**
+
+```cpp
+try {
+    try {
+        throw std::runtime_error("Inner error");
+    }
+    catch (const std::exception& e) {
+        cout << "Inner catch" << endl;
+        throw; // Rethrow the same exception
+    }
+}
+catch (const std::exception& e) {
+    cout << "Outer catch: " << e.what() << endl;
+}
+```
+
+**8. Exception Safety Guarantee**
+
+When designing functions, aim for one of these guarantees:
+- **No-throw Guarantee**: Function never throws
+- **Strong Guarantee**: If exception occurs, state rolls back (all-or-nothing)
+- **Basic Guarantee**: If exception occurs, class remains valid but state may change
+
+```cpp
+class Account {
+private:
+    double balance;
+public:
+    void transfer(double amount) {
+        // Strong guarantee: either fully succeeds or balance unchanged
+        if (amount > balance)
+            throw std::invalid_argument("Insufficient funds");
+        balance -= amount; // Only happens if check passes
+    }
+};
+```
 
 # STL(Standard Template Library)
