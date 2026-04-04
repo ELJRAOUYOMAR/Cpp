@@ -6,14 +6,14 @@ int main()
 {
     // Successed Test
     try {
-        Bureaucrat alice("Alice", 3);
-        Form rrf("RR-f42", 5, 10);
+        Bureaucrat ahmed("Ahmed", 3);
+        Form form_1("form 1", 5, 10);
 
-        std::cout << alice << std::endl;
-        std::cout << rrf << std::endl;
+        std::cout << ahmed << std::endl;
+        std::cout << form_1 << std::endl;
 
-        alice.signForm(rrf);
-        std::cout << rrf << std::endl;
+        ahmed.signForm(form_1);
+        std::cout << form_1 << std::endl;
     }
     catch (std::exception& e) {
         std::cout << "Error: " << e.what() << std::endl;
@@ -21,13 +21,13 @@ int main()
 
     // Failed Test
     try {
-        Bureaucrat bob("Bob", 75);
+        Bureaucrat Yasser("Bob", 75);
         Form contract("Contract", 50, 10);
 
-        std::cout << bob << std::endl;
+        std::cout << Yasser << std::endl;
         std::cout << contract << std::endl;
 
-        bob.signForm(contract);
+        Yasser.signForm(contract);
         std::cout << contract << std::endl;
     }
     catch (std::exception& e) {

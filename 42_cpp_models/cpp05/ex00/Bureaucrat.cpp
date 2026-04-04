@@ -45,6 +45,7 @@ void Bureaucrat::decrementGrade() {
         throw GradeTooLowException();
     _grade++;
 }
+
 std::ostream& operator<<(std::ostream& os, const Bureaucrat& b) {
     os << b.getName() << " with grade " << b.getGrade() << ".";
     return os;

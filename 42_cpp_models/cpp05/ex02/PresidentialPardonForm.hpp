@@ -15,7 +15,7 @@ public:
     PresidentialPardonForm& operator=(const PresidentialPardonForm& other);
     ~PresidentialPardonForm();
 
-    void makeAction() const;
+    virtual void makeAction() const;
 };
 
 #endif

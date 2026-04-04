@@ -1,7 +1,7 @@
 #include "Bureaucrat.hpp"
 #include "Form.hpp"
 
-Form::Form() : _name("unkown"), _signed(false), _gradeToSign(150), _gradeToExec(150) {}
+Form::Form() : _name("unkown Form"), _signed(false), _gradeToSign(150), _gradeToExec(150) {}
 
 Form::Form(const std::string&   name, int gradeToSign, int gradeToExec)
     : _name(name), _signed(false),

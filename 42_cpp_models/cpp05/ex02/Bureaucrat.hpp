@@ -1,6 +1,7 @@
 #ifndef BUREAUCRAT_HPP
 #define BUREAUCRAT_HPP
 
+#include "AForm.hpp"
 #include <iostream>
 #include <exception>
 
@@ -39,6 +40,10 @@ public:
     // Grade modifiers
     void incrementGrade();
     void decrementGrade();
+
+    // sign Form
+    void signForm(AForm& form);
+    void executeForm(AForm const& form);
 
 };
 
