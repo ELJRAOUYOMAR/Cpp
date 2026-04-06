@@ -1116,4 +1116,111 @@ public:
 };
 ```
 
+### CPP06
+
+#### Type Casting
+
+Type casting is the process of converting a value from one data type to another. C++ provides several casting mechanisms, each with specific use cases and safety levels.
+
+### C-Style Casts
+
+The traditional casting syntax inherited from C:
+
+```cpp
+double pi = 3.14159;
+int approx = (int)pi;  // C-style cast: truncates to 3
+
+// Functional cast syntax also works
+int approx2 = int(pi);
+```
+
+**Pros**: Simple and concise
+**Cons**: Unsafe, can perform any conversion without checks
+
+### New-Style Casts (Introduced in C++98)
+
+C++98 introduced four safer, more explicit casting operators:
+
+#### static_cast
+
+Performs safe conversions between related types. No runtime checks.
+
+```cpp
+// Numeric conversions
+double d = 3.14;
+int i = static_cast<int>(d);  // 3
+
+// Inheritance (upcasting)
+class Base {};
+class Derived : public Base {};
+Derived* d = new Derived();
+Base* b = static_cast<Base*>(d);  // Safe upcast
+
+// Pointer conversions
+void* ptr = static_cast<void*>(&i);
+```
+
+#### dynamic_cast
+
+Safe downcasting in polymorphic hierarchies. Performs runtime type checking.
+
+```cpp
+class Base { virtual void foo() {} };
+class Derived : public Base {};
+
+Base* b = new Derived();
+Derived* d = dynamic_cast<Derived*>(b);  // Returns valid pointer or nullptr
+
+// With references (throws std::bad_cast on failure)
+try {
+    Derived& ref = dynamic_cast<Derived&>(*b);
+} catch (const std::bad_cast& e) {
+    // Handle cast failure
+}
+```
+
+#### const_cast
+
+Adds or removes const/volatile qualifiers.
+
+```cpp
+const int* const_ptr = &some_int;
+int* mutable_ptr = const_cast<int*>(const_ptr);  // Removes const
+
+// Common use: calling non-const methods on const objects (dangerous!)
+```
+
+#### reinterpret_cast
+
+Low-level casting for unrelated types. Very unsafe.
+
+```cpp
+int* int_ptr = new int(42);
+char* char_ptr = reinterpret_cast<char*>(int_ptr);  // Treat int as char array
+
+// Converting between function pointers
+typedef void (*FuncPtr)();
+FuncPtr func = reinterpret_cast<FuncPtr>(some_address);
+```
+
+### Best Practices
+
+1. **Prefer static_cast** for most conversions
+2. **Use dynamic_cast** for polymorphic downcasts
+3. **Avoid const_cast** unless absolutely necessary
+4. **Use reinterpret_cast** only for low-level operations
+5. **Avoid C-style casts** in C++ code
+
+### What Doesn't Exist in C++98
+
+While C++98 introduced the four new-style casts above, some casting-related features were added in later standards:
+
+- **Smart pointer casts** (`std::static_pointer_cast`, `std::dynamic_pointer_cast`, etc.) - C++11
+- **std::any_cast** for casting `std::any` - C++17  
+- **Casting for std::variant** (`std::get`, `std::holds_alternative`) - C++17
+- **std::bit_cast** for bitwise casting - C++20
+
+C-style casts remain available for backward compatibility but are generally discouraged in modern C++ code.
+
+
 # STL(Standard Template Library)

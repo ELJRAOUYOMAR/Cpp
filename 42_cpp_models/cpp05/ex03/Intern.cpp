@@ -23,9 +23,9 @@ AForm* Intern::makeForm(const std::string& formName, const std::string& formTarg
             std::cout << "Intern creates " << formName << std::endl;
             switch (i)
             {
-            case 0 : return new ShrubberyCreationForm(formTarget);
-            case 1 : return new RobotomyRequestForm(formTarget);
-            case 2 : return new PresidentialPardonForm(formTarget);
+                case 0 : return new ShrubberyCreationForm(formTarget);
+                case 1 : return new RobotomyRequestForm(formTarget);
+                case 2 : return new PresidentialPardonForm(formTarget);
             }
         }
     }
