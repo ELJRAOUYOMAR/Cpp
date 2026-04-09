@@ -14,7 +14,7 @@ Intern::~Intern() {}
 AForm* Intern::makeForm(const std::string& formName, const std::string& formTarget) const {
     std::string names[3] = {
         "shrubbery form",
-        "robotomy request",
+        "robotomy form",
         "presidential form"
     };
 

@@ -21,7 +21,7 @@ int main()
 
     // Failed Test
     try {
-        Bureaucrat Yasser("Bob", 75);
+        Bureaucrat Yasser("Yasser", 75);
         Form contract("Contract", 50, 10);
 
         std::cout << Yasser << std::endl;

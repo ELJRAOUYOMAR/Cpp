@@ -20,15 +20,15 @@ AForm& AForm::operator=(const AForm& other) {
 AForm::~AForm() {}
 
 const char* AForm::GradeTooHighException::what() const throw() {
-    return "AForm grade is too high(must be >= 1)";
+    return "Form grade is too high(must be >= 1)";
 }
 
 const char* AForm::GradeTooLowException::what() const throw() {
-    return "AForm grade is too low(bureaucrat not high enough rank)";
+    return "Form grade is too low(bureaucrat not high enough rank)";
 }
 
 const char* AForm::FormNotSignedException::what() const throw() {
-    return "AForm is not signed";
+    return "Form is not signed";
 }
 
 const std::string& AForm::getName() const { return this->_name; }

@@ -5,7 +5,8 @@
 #include "PresidentialPardonForm.hpp"
 
 int main() {
-    // --- Test 1: sign and execute shrubbery ---
+    std::cout <<  "--- Test 1: sign and execute shrubbery ---" << std::endl;
+
     try {
         Bureaucrat bob("Bob", 1);
         ShrubberyCreationForm shrubbery("garden");
@@ -17,7 +18,8 @@ int main() {
         std::cout << "Error: " << e.what() << std::endl;
     }
 
-    // --- Test 2: execute without signing ---
+    std::cout << "\n--- Test 2: execute without signing ---" << std::endl;
+    
     try {
         Bureaucrat bob("Bob", 1);
         RobotomyRequestForm robot("Bender");
@@ -28,14 +30,18 @@ int main() {
         std::cout << "Error: " << e.what() << std::endl;
     }
 
-    // --- Test 3: grade too low to execute ---
+    std::cout << "\n--- Test 3: grade too low to execute --- " << std::endl;
+    
     try {
-        Bureaucrat lowGuy("LowGuy", 150);
-        Bureaucrat highGuy("HighGuy", 1);
+        Bureaucrat lowPerson("LowPerson", 150);
+        Bureaucrat highPerson("HighPerson", 1);
         PresidentialPardonForm pardon("Zaphod");
 
-        highGuy.signForm(pardon);
-        lowGuy.executeForm(pardon); // signed but lowGuy can't execute
+        highPerson.signForm(pardon);
+        highPerson.executeForm(pardon);
+        
+        lowPerson.signForm(pardon);
+        lowPerson.executeForm(pardon); // signed but lowGuy can't execute
     }
     catch (std::exception& e) {
         std::cout << "Error: " << e.what() << std::endl;
