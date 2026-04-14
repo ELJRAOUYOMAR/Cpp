@@ -25,10 +25,10 @@ void RobotomyRequestForm::makeAction() const {
     std::cout << "DZZZZZ DZZZZZZZZZ VZZZZZZ... (drilling noises)" << std::endl;
 
     // Seed only once using a static flag
-    static bool seeded = false;
-    if (!seeded) {
+    static bool already_seeded = false;
+    if (!already_seeded) {
         std::srand(std::time(NULL));
-        seeded = true;
+        already_seeded = true;
     }
 
     if (std::rand() % 2)
