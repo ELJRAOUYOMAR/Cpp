@@ -1024,7 +1024,10 @@ catch (const std::invalid_argument& e) {
 - `std::out_of_range` - Value outside valid range
 - `std::runtime_error` - Runtime problem
 - `std::logic_error` - Logic error in program
-
+- `std::bad_alloc` - Memory allocation failure
+- `std::bad_cast` - Failed dynamic cast
+- `std::bad_function_call` - Attempt to call an empty function object
+- `std::bad_array_new_length` - Attempt to create an array with negative length
 **4. Custom Exception Classes**
 
 ```cpp
@@ -1115,6 +1118,54 @@ public:
     }
 };
 ```
+
+#### stack unwinding:
+When an exception is thrown, C++ automatically cleans up the stack by calling destructors for all objects that were created in the try block before the exception was thrown. This process is called **stack unwinding**.
+
+```cpp
+try {
+    // code that might throw
+}
+catch (...) {
+    // exception handling
+}
+```
+During stack unwinding, C++ ensures that all resources are properly released, preventing memory leaks and other resource management issues. This is one of the key benefits of using exceptions in C++.
+
+
+### How exception flow works(very important):
+
+when `throw` happens:
+**Step 1: stack unwinding starts**
+C++ destroys all local objects created in the try block in reverse order(stack behavior (LIFO)) of their creation, calling their destructors to free resources.
+
+**Step 2: search for matching `catch` block**
+it goes upward through the call stack, looking for a `catch` block that matches the type of the thrown exception.
+
+** Step 3: execute matching `catch` block**
+when a matching `catch` block is found, the program jumps to that block and executes its code to handle the exception. if no matching `catch` block is found by the time it reaches the top of the call stack, the program calls `std::terminate()` and usually crashes.
+
+### Example of no matching catch block:
+
+```cpp
+#include <iostream>
+using namespace std;
+void func() {
+    throw 42; // Throws an int
+}
+int main() {
+    try {
+        func();
+    }
+    catch (const std::string& e) { // No catch for int
+        cout << "Caught string: " << e << endl;
+    }
+    // No catch for int, so program will terminate
+    return 0;
+}
+```
+Result: The program will call `std::terminate()` and crash because there is no `catch` block that can handle an `int` exception.
+
 
 ### CPP06
 
