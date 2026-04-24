@@ -45,7 +45,7 @@ int main()
     Calculator<int> intCalculatror;
     cout << intCalculatror.add(9, 2) << endl;
     cout << intCalculatror.substract(9, 2) << endl;
-    
+        
     Calculator<float> floatCalculator;
     cout << floatCalculator.add(2.3, 2.3) << endl;
     cout << floatCalculator.substract(3.3, 2.2) << endl;

@@ -7,33 +7,33 @@ int main() {
     Intern Tofik;
     AForm* form;
 
-    std::cout << "Robotomy" << std::endl;
+    std::cout << "--- Robotomy Test ---" << std::endl;
     form = Tofik.makeForm("robotomy form", "Bender");
     if (form) {
         std::cout << *form << std::endl;
         delete form;
     }
 
-    std::cout << "\nShrubbery" << std::endl;
+    std::cout << "\n--- Shrubbery Test ---" << std::endl;
     form = Tofik.makeForm("shrubbery form", "home");
     if (form) {
         std::cout << *form << std::endl;
         delete form;
     }
 
-    std::cout << "\nPresidential" << std::endl;
+    std::cout << "\n--- Presidential Test ---" << std::endl;
     form = Tofik.makeForm("presidential form", "Zaphod");
     if (form) {
         std::cout << *form << std::endl;
         delete form;
     }
 
-    std::cout << "\nUnkown form" << std::endl;
+    std::cout << "\n--- Unkown form Test ---" << std::endl;
     form = Tofik.makeForm("unkown form", "no one");
     if (!form)
         std::cout << "No form created" << std::endl;
     
-    std::cout << "\ntest everything" << std::endl;
+    std::cout << "\n --- test everything Test ---" << std::endl;
     try {
         Bureaucrat molChi("director", 1);
         AForm* rrf = Tofik.makeForm("robotomy request", "Marvin");
