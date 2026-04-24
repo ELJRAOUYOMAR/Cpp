@@ -5,12 +5,12 @@ using namespace std;
 template <typename T> // define T as template to use it 
 // T like a palceholder that can be substituted like int, double, float...
 
-// create a generic function
+// create a generic function (function template)
 T add(T num1, T num2) {
     return num1 + num2;
 }
 
-// create a generic class
+// create a generic class (class template)
 template <typename TC>
 
 class Calculator {
