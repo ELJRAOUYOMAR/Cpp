@@ -1273,5 +1273,9 @@ While C++98 introduced the four new-style casts above, some casting-related feat
 
 C-style casts remain available for backward compatibility but are generally discouraged in modern C++ code.
 
+## cpp07
+### Templates
+Templates are a powerful feature in C++ that allow you to write generic programming code. They enable you to create functions and classes that can operate with any data type without sacrificing type safety.
+
 
 # STL(Standard Template Library)
