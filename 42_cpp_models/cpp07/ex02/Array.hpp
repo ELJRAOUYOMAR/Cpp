@@ -21,7 +21,7 @@ public:
             // If allocation fails, old data is not lost.
             T* newData = new T[other.array_size];
             for (unsigned int i = 0; i < other.array_size; i ++)
-                newData[i] = other.a[i];    
+                newData[i] = other.a[i];
             delete[] a;
             a = newData;
             array_size = other.array_size;
