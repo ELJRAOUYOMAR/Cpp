@@ -29,14 +29,15 @@ int Span::shortestSpan() {
     if (_numbers.size() < 2)
         throw std::logic_error("Not enough numbers to find a span, need at least 2");
     
-        // sort the numbers(as copy) to find the shortest span
+    // sort the numbers(as copy) to find the shortest span
     std::vector<int> sorted(_numbers);
     std::sort(sorted.begin(), sorted.end());
     
     int minSpan = sorted[1] - sorted[0];
-    int span = std::numeric_limits<int>::max();
-        if (span < minSpan)
+    // int minSpan = std::numeric_limits<int>::max(); // we can compare with max
     for (size_t i = 1; i < sorted.size(); ++i) {
+        int span = sorted[i] - sorted[i - 1];
+        if (span < minSpan)
             minSpan = span;
     }
     return minSpan;
