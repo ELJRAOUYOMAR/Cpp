@@ -22,7 +22,7 @@ int main() {
     
     try {
         easyfind(lst, 30000);
-        std::cout << "30000 found in the vector." << std::endl;
+        std::cout << "30000 found in the list." << std::endl;
     }
     catch ( const std::runtime_error& e ) {
         std::cout << e.what() << std::endl;
@@ -30,7 +30,7 @@ int main() {
 
     try {
         easyfind(deq, 300);
-        std::cout << "300 found in the vector." << std::endl;
+        std::cout << "300 found in the deque." << std::endl;
     }
     catch ( const std::runtime_error& e ) {
         std::cout << e.what() << std::endl;
