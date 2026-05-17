@@ -955,6 +955,8 @@ when you call `Shape *s = new Square();`:
 ### CPP05
 
 #### Exceptions
+see the readme file in cpp05 folder
+
 An exception is an error that occurs during program execution.
 Instead of crashing your program, C++ lets you:
 - detect errors
@@ -1136,13 +1138,15 @@ During stack unwinding, C++ ensures that all resources are properly released, pr
 ### How exception flow works(very important):
 
 when `throw` happens:
+
 **Step 1: stack unwinding starts**
 C++ destroys all local objects created in the try block in reverse order(stack behavior (LIFO)) of their creation, calling their destructors to free resources.
 
 **Step 2: search for matching `catch` block**
 it goes upward through the call stack, looking for a `catch` block that matches the type of the thrown exception.
 
-** Step 3: execute matching `catch` block**
+
+**Step 3: execute matching `catch` block**
 when a matching `catch` block is found, the program jumps to that block and executes its code to handle the exception. if no matching `catch` block is found by the time it reaches the top of the call stack, the program calls `std::terminate()` and usually crashes.
 
 ### Example of no matching catch block:
