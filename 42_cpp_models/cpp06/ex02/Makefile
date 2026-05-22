@@ -1,4 +1,5 @@
 NAME		=	dynmic_cast
+# CXX			=	c++ -fno-rtti	// no rtti, remove type_def and dynamic_cast
 CXX			=	c++
 CXXFLAGS	=	-Wall -Wextra -Werror -std=c++98
 

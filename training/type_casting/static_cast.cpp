@@ -28,6 +28,8 @@ int main()
     Base* b = new Base();
     // Base* b = new Derived();
 
+    // Derived* d = (Derived* )b;
+    
     // this is danguerous
     Derived* d = static_cast<Derived*>(b);  // no check
     

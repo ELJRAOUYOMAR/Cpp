@@ -1,4 +1,5 @@
 NAME		=	bureaucrat
+# CXX			=	c++ -fno-exceptions 	// no exceptions, remove __xca_throw, remove EH tables
 CXX			=	c++
 CXXFLAGS	=	-Wall -Wextra -Werror -std=c++98
 

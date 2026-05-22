@@ -27,6 +27,7 @@ bool isFloat(const std::string& str) {
     // must be fully parseable as a number
     char *end;
     strtod(subStr.c_str(), &end);
+    // std::cout << "end = " << *end << std::endl;
     // if (*end != '\0')
     //     return false;
     // return true;
